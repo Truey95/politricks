@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: theme('colors.black');
+    color: theme('colors.white');
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .noise-texture {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  }
+
+  .geometric-bg {
+    background-image: radial-gradient(theme('colors.red') 1.5px, transparent 1.5px);
+    background-size: 60px 60px;
+    opacity: 0.08;
+  }
+
+  .gradient-card-burgundy {
+    background: linear-gradient(135deg, #580000 0%, #2a0000 100%);
+    border: 1px solid rgba(197, 160, 89, 0.2);
+  }
+
+  .gradient-card-red {
+    background: linear-gradient(135deg, #b30000 0%, #8b6e36 100%);
+    border: 1px solid rgba(88, 0, 0, 0.2);
+  }
+
+  .symbol-overlay {
+    mask-image: linear-gradient(to bottom, black, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  }
+}
+
+@keyframes float-element {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(10px, -15px) rotate(2deg); }
+  75% { transform: translate(-10px, 15px) rotate(-2deg); }
+}
+
+.animate-float {
+  animation: float-element 15s ease-in-out infinite;
+}
