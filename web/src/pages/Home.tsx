@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import ProductCarousel, { ProductCard } from '../components/ProductCarousel';
 import { EDITORIAL_GRID, PRODUCTS } from '../data/products';
 
-const CATEGORIES = ['All', 'Apparel', 'Graphic Editions'] as const;
+const CATEGORIES = ['All', 'Outerwear', 'Fleece', 'Shorts', 'Headwear', 'Accessories'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 export default function Home() {

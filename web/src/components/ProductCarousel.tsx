@@ -25,7 +25,11 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[4/5] w-full bg-[#f2f2f2] overflow-hidden flex items-center justify-center p-6">
+      <div
+        className={`relative aspect-[4/5] w-full bg-[#f2f2f2] overflow-hidden flex items-center justify-center ${
+          product.fit === 'cover' ? 'p-0' : 'p-5'
+        }`}
+      >
         {product.tag && (
           <span className="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#333333] bg-white px-2 py-1 border border-[#e5e5e5]">
             {product.tag}
@@ -50,9 +54,9 @@ export function ProductCard({ product }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className={`w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
-            product.multiplyBg ? 'mix-blend-multiply' : ''
-          }`}
+          className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+            product.fit === 'cover' ? 'object-cover object-center' : 'object-contain'
+          } ${product.multiplyBg ? 'mix-blend-multiply' : ''}`}
         />
       </div>
 
