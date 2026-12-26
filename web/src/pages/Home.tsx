@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ProductCarousel, { ProductCard } from '../components/ProductCarousel';
-import { EDITORIAL_GRID, PRODUCTS } from '../data/products';
+import SizeGuideModal from '../components/SizeGuideModal';
+import { EDITORIAL_GRID, PRODUCTS, type ProductCategory } from '../data/products';
 
 const CATEGORIES = ['All', 'Outerwear', 'Fleece', 'Shorts', 'Headwear', 'Accessories'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
@@ -9,6 +10,13 @@ type CategoryFilter = (typeof CATEGORIES)[number];
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [sizeGuideCategory, setSizeGuideCategory] = useState<ProductCategory | undefined>(undefined);
+
+  const openSizeGuide = (category?: ProductCategory) => {
+    setSizeGuideCategory(category);
+    setSizeGuideOpen(true);
+  };
 
   const searchQuery = (searchParams.get('q') || '').trim().toLowerCase();
 
@@ -135,6 +143,13 @@ export default function Home() {
                 {category}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => openSizeGuide(activeCategory === 'All' ? 'Outerwear' : activeCategory)}
+              className="text-[11px] uppercase tracking-[0.16em] pb-1 border-b border-transparent text-[#666666] hover:text-[#111111] underline underline-offset-4 transition-colors"
+            >
+              Size Guide
+            </button>
           </div>
         </div>
 
@@ -171,7 +186,11 @@ export default function Home() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-8 md:gap-x-4 md:gap-y-10">
             {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onOpenSizeGuide={openSizeGuide}
+              />
             ))}
           </div>
         )}
@@ -255,6 +274,11 @@ export default function Home() {
           })}
         </div>
       </section>
+      <SizeGuideModal
+        open={sizeGuideOpen}
+        initialCategory={sizeGuideCategory}
+        onClose={() => setSizeGuideOpen(false)}
+      />
     </div>
   );
 }

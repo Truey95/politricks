@@ -1,5 +1,14 @@
-import { useRef } from 'react';
-import type { Product } from '../data/products';
+import { useRef, useState } from 'react';
+import type { Product, ProductCategory } from '../data/products';
+
+const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const;
+
+function getSizesForCategory(category: ProductCategory): readonly string[] {
+  if (category === 'Headwear' || category === 'Accessories') {
+    return ['OS'];
+  }
+  return APPAREL_SIZES;
+}
 
 function PlusIcon() {
   return (
@@ -20,9 +29,13 @@ function ChevronIcon({ dir }: { dir: 'left' | 'right' }) {
 
 interface ProductCardProps {
   product: Product;
+  onOpenSizeGuide?: (category: ProductCategory) => void;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, onOpenSizeGuide }: ProductCardProps) {
+  const sizes = getSizesForCategory(product.category);
+  const [selectedSize, setSelectedSize] = useState<string>(sizes[0] === 'OS' ? 'OS' : 'M');
+
   return (
     <article className="group flex flex-col">
       <div
@@ -41,11 +54,14 @@ export function ProductCard({ product }: ProductCardProps) {
           className="snipcart-add-item absolute top-3 right-3 z-10 w-8 h-8 bg-white/90 text-[#111111] flex items-center justify-center border border-[#e5e5e5] opacity-90 md:opacity-0 md:group-hover:opacity-100 hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-all duration-200"
           data-item-id={product.id}
           data-item-price={product.price}
-          data-item-name={product.name}
+          data-item-name={`${product.name} (${selectedSize})`}
           data-item-url={product.url}
           data-item-image={product.image}
+          data-item-custom1-name="Size"
+          data-item-custom1-options={sizes.join('|')}
+          data-item-custom1-value={selectedSize}
           aria-label={`Quick add ${product.name}`}
-          title="Quick Add"
+          title={`Quick Add (${selectedSize})`}
         >
           <PlusIcon />
         </button>
@@ -60,7 +76,7 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </div>
 
-      <div className="pt-3 flex flex-col gap-1">
+      <div className="pt-3 flex flex-col gap-1.5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-[12px] font-normal text-[#333333] leading-snug tracking-[0.01em]">
             {product.name}
@@ -69,16 +85,47 @@ export function ProductCard({ product }: ProductCardProps) {
             ${product.price}
           </span>
         </div>
+
+        {/* Size Selector */}
+        <div className="flex flex-wrap items-center gap-1 pt-0.5">
+          {sizes.map((size) => (
+            <button
+              key={size}
+              type="button"
+              onClick={() => setSelectedSize(size)}
+              className={`px-1.5 py-0.5 text-[9px] uppercase tracking-[0.08em] border transition-colors ${
+                selectedSize === size
+                  ? 'bg-[#111111] text-white border-[#111111]'
+                  : 'bg-white text-[#666666] border-[#e5e5e5] hover:border-[#333333]'
+              }`}
+            >
+              {size}
+            </button>
+          ))}
+          {onOpenSizeGuide && (
+            <button
+              type="button"
+              onClick={() => onOpenSizeGuide(product.category)}
+              className="ml-auto text-[9px] uppercase tracking-[0.1em] text-[#666666] hover:text-[#111111] underline underline-offset-2"
+            >
+              Size Chart
+            </button>
+          )}
+        </div>
+
         <button
           type="button"
           className="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 decoration-transparent hover:decoration-[#111111] transition-all w-fit mt-0.5"
           data-item-id={product.id}
           data-item-price={product.price}
-          data-item-name={product.name}
+          data-item-name={`${product.name} (${selectedSize})`}
           data-item-url={product.url}
           data-item-image={product.image}
+          data-item-custom1-name="Size"
+          data-item-custom1-options={sizes.join('|')}
+          data-item-custom1-value={selectedSize}
         >
-          Add to Bag
+          Add to Bag · {selectedSize}
         </button>
       </div>
     </article>
