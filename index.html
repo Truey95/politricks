@@ -1,2280 +1,601 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politrickkks | Cultural Activism &amp; Community Hub</title>
+    <title>Politrickkks | Official Site</title>
+    <meta property="og:title" content="Politrickkks | Official Site">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Politrickkks">
+
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'kith-white': '#ffffff',
+              'kith-off': '#f2f2f2',
+              'kith-ink': '#333333',
+              'kith-black': '#111111',
+              'kith-muted': '#666666',
+              'kith-border': '#e5e5e5',
+            },
+            fontFamily: {
+              sans: ['Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif'],
+              serif: ['EB Garamond', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800&amp;family=BespokeSerif:wght@400;700;900&amp;family=Playfair+Display:ital,wght@0,900;1,900&amp;display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --burgundy: #580000;
-            --red: #b30000;
-            --black: #050505;
-            --white: #ffffff;
-        }
-        
-        @import url('https://fonts.cdnfonts.com/css/bespoke-serif');
-
-        body {
-            font-family: 'Archivo', sans-serif;
-            background-color: var(--black);
-            color: var(--white);
-            margin: 0;
-            overflow-x: hidden;
-        }
-
-        .font-display {
-            font-family: 'BespokeSerif', 'Playfair Display', serif;
-            font-weight: 900;
-            letter-spacing: -0.05em;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .noise-texture {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            pointer-events: none;
-            opacity: 0.12;
-            mix-blend-mode: overlay;
-            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-        }
-
-        .geometric-bg {
-            background-image: radial-gradient(var(--red) 1.5px, transparent 1.5px);
-            background-size: 60px 60px;
-            opacity: 0.08;
-        }
-
-        .parallax-up { transform: translateY(var(--y-up, 0px)); }
-        .parallax-down { transform: translateY(var(--y-down, 0px)); }
-
-        .gradient-card-burgundy {
-            background: linear-gradient(135deg, #580000 0%, #2a0000 100%);
-            border: 1px solid rgba(197, 160, 89, 0.2);
-        }
-
-        .gradient-card-red {
-            background: linear-gradient(135deg, #b30000 0%, #8b6e36 100%);
-            border: 1px solid rgba(88, 0, 0, 0.2);
-        }
-
-        @keyframes float-element {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(10px, -15px) rotate(2deg); }
-            75% { transform: translate(-10px, 15px) rotate(-2deg); }
-        }
-
-        .animate-float { animation: float-element 15s ease-in-out infinite; }
-
-        .symbol-overlay {
-            mask-image: linear-gradient(to bottom, black, transparent);
-            -webkit-mask-image: linear-gradient(to bottom, black, transparent);
-        }
-    </style>
-
-    <meta property="og:title" content="Politrickkks | Cultural Activism &amp; Community Hub">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Politrickkks | Cultural Activism &amp; Community Hub">
-  
-<meta name="deploy-id" content="politrickkks" />
-<meta name="deploy-timestamp" content="2026-07-26T03:20:28.897Z" />
-
-<link rel="canonical" href="https://politrickkks.superdesign.cloud/">
-<meta property="og:url" content="https://politrickkks.superdesign.cloud/">
-
-<style>
-  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
-    display: none !important; width: 0 !important; height: 0 !important;
-  }
-  html, body, * {
-    -ms-overflow-style: none !important;
-    scrollbar-width: none !important;
-  }
-</style>
-<style>:root {
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
-  --sidebar: 0 0% 98%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217 91% 60%;
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-  --radius: 0.5rem;
-}
-
-.dark {
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
-  --sidebar: 240 5.9% 10%;
-  --sidebar-foreground: 240 4.8% 95.9%;
-  --sidebar-primary: 224.3 76.3% 48%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 240 3.7% 15.9%;
-  --sidebar-accent-foreground: 240 4.8% 95.9%;
-  --sidebar-border: 240 3.7% 15.9%;
-  --sidebar-ring: 217 91% 60%;
-  --chart-1: 220 70% 50%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
-}</style>
-<style>@font-face {
-  font-family: 'Aktura';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/aktura/Aktura-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Alpino';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/alpino/Alpino-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Amulya';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/amulya/Amulya-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Amulya';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/amulya/Amulya-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anton';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/anton/Anton-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Archivo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/archivo/Archivo-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Archivo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/archivo/Archivo-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Array';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/array/Array-Bold.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Asap';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/asap/Asap-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Asap';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/asap/Asap-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Author';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/author/Author-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Author';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/author/Author-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'AzeretMono';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/azeretmono/AzeretMono-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'AzeretMono';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/azeretmono/AzeretMono-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BeVietnamPro';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bevietnampro/BeVietnamPro-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BeVietnamPro';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bevietnampro/BeVietnamPro-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BebasNeue';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bebasneue/BebasNeue-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokesans/BespokeSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokesans/BespokeSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSerif';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokeserif/BespokeSerif-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSerif';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokeserif/BespokeSerif-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSlab';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokeslab/BespokeSlab-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeSlab';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokeslab/BespokeSlab-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeStencil';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokestencil/BespokeStencil-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BespokeStencil';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bespokestencil/BespokeStencil-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Bevellier';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bevellier/Bevellier-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Bevellier';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bevellier/Bevellier-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Bonny';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/bonny/Bonny-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Boska';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/boska/Boska-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Boska';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/boska/Boska-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Boxing';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/boxing/Boxing-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Britney';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/britney/Britney-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'CabinetGrotesk';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/cabinetgrotesk/CabinetGrotesk-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Chillax';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/chillax/Chillax-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Chubbo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/chubbo/Chubbo-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Chubbo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/chubbo/Chubbo-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'ClashGrotesk';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/clashgrotesk/ClashGrotesk-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Comico';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/comico/Comico-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'CrimsonPro';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/crimsonpro/CrimsonPro-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'CrimsonPro';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/crimsonpro/CrimsonPro-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'DancingScript';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/dancingscript/DancingScript-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Epilogue';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/epilogue/Epilogue-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Epilogue';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/epilogue/Epilogue-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Erode';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/erode/Erode-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Erode';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/erode/Erode-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Excon';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/excon/Excon-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Expose';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/expose/Expose-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'FamiljenGrotesk';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/familjengrotesk/FamiljenGrotesk-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'FamiljenGrotesk';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/familjengrotesk/FamiljenGrotesk-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'FiraSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/firasans/FiraSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'FiraSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/firasans/FiraSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Gambarino';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/gambarino/Gambarino-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Gambetta';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/gambetta/Gambetta-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Gambetta';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/gambetta/Gambetta-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GeneralSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/generalsans/GeneralSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GeneralSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/generalsans/GeneralSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Hind';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/hind/Hind-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Hoover';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/hoover/Hoover-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrainsMono';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/jetbrainsmono/JetBrainsMono-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrainsMono';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/jetbrainsmono/JetBrainsMono-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Kalam';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/kalam/Kalam-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Karma';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/karma/Karma-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Khand';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/khand/Khand-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Kihim';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/kihim/Kihim-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'KohinoorZerone';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/kohinoorzerone/KohinoorZerone-One.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Kola';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/kola/Kola-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Literata';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/literata/Literata-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Literata';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/literata/Literata-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/lora/Lora-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/lora/Lora-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/manrope/Manrope-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Melodrama';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/melodrama/Melodrama-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MerriweatherSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/merriweathersans/MerriweatherSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MerriweatherSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/merriweathersans/MerriweatherSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Montserrat';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/montserrat/Montserrat-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Montserrat';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/montserrat/Montserrat-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Neco';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/neco/Neco-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Neco';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/neco/Neco-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NewTitle';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/newtitle/NewTitle-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nippo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/nippo/Nippo-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nunito';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/nunito/Nunito-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nunito';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/nunito/Nunito-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Oswald';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/oswald/Oswald-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Outfit';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/outfit/Outfit-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pally';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/pally/Pally-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/panchang/Panchang-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Paquito';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/paquito/Paquito-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pencerio';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/pencerio/Pencerio-Hairline.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PilcrowRounded';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/pilcrowrounded/PilcrowRounded-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Plein';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/plein/Plein-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Plein';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/plein/Plein-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/plusjakartasans/PlusJakartaSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/plusjakartasans/PlusJakartaSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/poppins/Poppins-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/poppins/Poppins-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PramukhRounded';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/pramukhrounded/PramukhRounded-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PramukhRounded';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/pramukhrounded/PramukhRounded-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PublicSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/publicsans/PublicSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PublicSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/publicsans/PublicSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Quicksand';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/quicksand/Quicksand-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Quilon';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/quilon/Quilon-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RX100';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/rx100/RX100-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rajdhani';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/rajdhani/Rajdhani-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Ranade';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/ranade/Ranade-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Ranade';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/ranade/Ranade-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Recia';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/recia/Recia-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Recia';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/recia/Recia-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RedHatDisplay';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/redhatdisplay/RedHatDisplay-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RedHatDisplay';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/redhatdisplay/RedHatDisplay-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rosaline';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/rosaline/Rosaline-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roundo';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/roundo/Roundo-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rowan';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/rowan/Rowan-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rowan';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/rowan/Rowan-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Satoshi';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/satoshi/Satoshi-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Satoshi';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/satoshi/Satoshi-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Segment';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/segment/Segment-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sentient';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/sentient/Sentient-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sentient';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/sentient/Sentient-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharpie';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/sharpie/Sharpie-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sora';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/sora/Sora-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sora';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/sora/Sora-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SpaceGrotesk';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/spacegrotesk/SpaceGrotesk-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SplineSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/splinesans/SplineSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Stardom';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/stardom/Stardom-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Striper';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/striper/Striper-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Styro';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/styro/Styro-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Supreme';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/supreme/Supreme-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Supreme';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/supreme/Supreme-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Switzer';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/switzer/Switzer-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Switzer';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/switzer/Switzer-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Synonym';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/synonym/Synonym-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tabular';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/tabular/Tabular-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tabular';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/tabular/Tabular-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tanker';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/tanker/Tanker-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Technor';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/technor/Technor-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Teko';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/teko/Teko-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Telma';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/telma/Telma-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'TrenchSlab';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/trenchslab/TrenchSlab-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'WorkSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/worksans/WorkSans-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'WorkSans';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/worksans/WorkSans-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Zina';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/zina/Zina-Regular.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Zodiak';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/zodiak/Zodiak-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Zodiak';
-  src: url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/system/fonts/zodiak/Zodiak-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}</style>
-
-<script type="module">
-  (function() {
-    document.addEventListener('wheel', function(e) {
-      if (e.ctrlKey) e.preventDefault();
-    }, { passive: false });
-  })();
-</script>
-<script type="module">
-    if (window.tailwind) {
-      window.tailwind.config = {
-        ...(window.tailwind.config || {}),
-        theme: {
-          extend: {"colors":{"border":"hsl(var(--border))","input":"hsl(var(--input))","ring":"hsl(var(--ring))","background":"hsl(var(--background))","foreground":"hsl(var(--foreground))","primary":{"DEFAULT":"hsl(var(--primary))","foreground":"hsl(var(--primary-foreground))"},"secondary":{"DEFAULT":"hsl(var(--secondary))","foreground":"hsl(var(--secondary-foreground))"},"destructive":{"DEFAULT":"hsl(var(--destructive))","foreground":"hsl(var(--destructive-foreground))"},"muted":{"DEFAULT":"hsl(var(--muted))","foreground":"hsl(var(--muted-foreground))"},"accent":{"DEFAULT":"hsl(var(--accent))","foreground":"hsl(var(--accent-foreground))"},"popover":{"DEFAULT":"hsl(var(--popover))","foreground":"hsl(var(--popover-foreground))"},"card":{"DEFAULT":"hsl(var(--card))","foreground":"hsl(var(--card-foreground))"},"sidebar":{"DEFAULT":"hsl(var(--sidebar-background))","foreground":"hsl(var(--sidebar-foreground))","primary":"hsl(var(--sidebar-primary))","primary-foreground":"hsl(var(--sidebar-primary-foreground))","accent":"hsl(var(--sidebar-accent))","accent-foreground":"hsl(var(--sidebar-accent-foreground))","border":"hsl(var(--sidebar-border))"},"chart":{"1":"hsl(var(--chart-1))","2":"hsl(var(--chart-2))","3":"hsl(var(--chart-3))","4":"hsl(var(--chart-4))","5":"hsl(var(--chart-5))"}},"borderRadius":{"lg":"var(--radius)","md":"calc(var(--radius) - 2px)","sm":"calc(var(--radius) - 4px)"},"fontFamily":{"sans":["var(--font-sans)","system-ui","sans-serif"],"serif":["var(--font-serif)","Georgia","serif"],"mono":["var(--font-mono)","monospace"]}}
-        }
-      };
-    }
-  </script>
-<script type="module">
-    // SuperDesign Runtime
-    console.log('[SuperDesign] Preview loaded for deployId:', "politrickkks");
-
-    window.__SUPERDESIGN_DEPLOY__ = {
-      deployId: "politrickkks",
-      timestamp: "2026-07-26T03:20:28.897Z",
-      _modernScreenshotModule: null,
-
-      sendMessage: function(type, data) {
-        if (window.parent) {
-          window.parent.postMessage({
-            source: 'superdesign-deploy',
-            type: type,
-            data: data,
-            deployId: this.deployId
-          }, '*');
-        }
-      },
-
-      ready: function() {
-        this.sendMessage('ready', { timestamp: Date.now() });
-      },
-
-      
-      _captureScreenshotInternal: async function() {
-        if (!this._modernScreenshotModule) {
-          console.log('[SuperDesign] Loading modern-screenshot library...');
-          this._modernScreenshotModule = await import('https://esm.sh/modern-screenshot@4.6.6');
-        }
-        var modernScreenshot = this._modernScreenshotModule;
-        if (!modernScreenshot || !modernScreenshot.domToCanvas) {
-          throw new Error('modern-screenshot library not loaded');
-        }
-
-        var scrollX = window.scrollX || window.pageXOffset;
-        var scrollY = window.scrollY || window.pageYOffset;
-        var viewportWidth = window.innerWidth;
-        var viewportHeight = window.innerHeight;
-        var documentWidth = Math.max(
-          document.documentElement.scrollWidth,
-          document.documentElement.offsetWidth,
-          document.documentElement.clientWidth,
-          document.body.scrollWidth,
-          document.body.offsetWidth
-        );
-        var documentHeight = Math.max(
-          document.documentElement.scrollHeight,
-          document.documentElement.offsetHeight,
-          document.documentElement.clientHeight,
-          document.body.scrollHeight,
-          document.body.offsetHeight
-        );
-
-        var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        var pixelRatio = isMobile ? 1 : (window.devicePixelRatio || 1);
-
-        var dataUrl;
-
-        if (isMobile) {
-          var wrapper = document.createElement('div');
-          wrapper.style.cssText = 'position:fixed;top:0;left:0;width:' + viewportWidth + 'px;height:' + viewportHeight + 'px;overflow:hidden;z-index:999999;pointer-events:none;';
-          var clone = document.body.cloneNode(true);
-          clone.style.cssText = 'position:absolute;top:' + (-scrollY) + 'px;left:' + (-scrollX) + 'px;margin:0;width:' + documentWidth + 'px;';
-          wrapper.appendChild(clone);
-          document.body.appendChild(wrapper);
-          try {
-            var viewportCanvas = await modernScreenshot.domToCanvas(wrapper, {
-              scale: 1, backgroundColor: '#ffffff',
-              width: viewportWidth, height: viewportHeight,
-            });
-            dataUrl = viewportCanvas.toDataURL('image/png', 0.5);
-          } finally {
-            document.body.removeChild(wrapper);
-          }
-        } else {
-          var fullCanvas = await modernScreenshot.domToCanvas(document.documentElement, {
-            scale: pixelRatio, backgroundColor: '#ffffff',
-            width: documentWidth, height: documentHeight,
-          });
-          var viewportCanvas = document.createElement('canvas');
-          viewportCanvas.width = viewportWidth * pixelRatio;
-          viewportCanvas.height = viewportHeight * pixelRatio;
-          var ctx = viewportCanvas.getContext('2d');
-          if (!ctx) throw new Error('Failed to get canvas context');
-          ctx.drawImage(
-            fullCanvas,
-            scrollX * pixelRatio, scrollY * pixelRatio,
-            viewportWidth * pixelRatio, viewportHeight * pixelRatio,
-            0, 0, viewportWidth * pixelRatio, viewportHeight * pixelRatio
-          );
-          dataUrl = viewportCanvas.toDataURL('image/png', 1.0);
-        }
-
-        if (!dataUrl || !dataUrl.startsWith('data:image/png;base64,') || dataUrl.length < 100) {
-          throw new Error('Invalid screenshot data');
-        }
-
-        return {
-          dataUrl: dataUrl,
-          viewportWidth: viewportWidth,
-          viewportHeight: viewportHeight,
-          pixelRatio: pixelRatio
-        };
-      },
-
-      autoCapture: async function() {
-        if (window === window.parent) return;
-        try {
-          var result = await this._captureScreenshotInternal();
-          this.sendMessage('auto-screenshot', {
-            dataUrl: result.dataUrl,
-            timestamp: Date.now(),
-            viewportWidth: result.viewportWidth,
-            viewportHeight: result.viewportHeight,
-            pixelRatio: result.pixelRatio,
-          });
-        } catch (error) {
-          console.error('[SuperDesign] Auto-capture failed:', error);
-        }
-      },
-
-      captureScreenshot: async function(requestId, autoCaptureId) {
-        try {
-          this._currentRequestId = requestId;
-          this._currentAutoCaptureId = autoCaptureId;
-          var result = await this._captureScreenshotInternal();
-          this.sendMessage('screenshot-captured', {
-            dataUrl: result.dataUrl,
-            timestamp: Date.now(),
-            viewportWidth: result.viewportWidth,
-            viewportHeight: result.viewportHeight,
-            pixelRatio: result.pixelRatio,
-            requestId: this._currentRequestId,
-            autoCaptureId: this._currentAutoCaptureId
-          });
-          return result.dataUrl;
-        } catch (error) {
-          console.error('[SuperDesign] Screenshot capture failed:', error);
-          this.sendMessage('screenshot-error', {
-            error: error.message || String(error),
-            timestamp: Date.now(),
-            requestId: this._currentRequestId,
-            autoCaptureId: this._currentAutoCaptureId
-          });
-          throw error;
-        }
-      }
-  
-    };
-
-    
-    // Font loading helpers
-    window.__SUPERDESIGN_DEPLOY__.loadedFonts = new Set();
-    window.__SUPERDESIGN_DEPLOY__.loadGoogleFont = function(fontFamily) {
-      if (!fontFamily || this.loadedFonts.has(fontFamily)) return;
-      if (fontFamily.startsWith('Custom-')) return;
-
-      var systemFonts = ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI',
-        'Roboto', 'Helvetica', 'Arial', 'sans-serif', 'Georgia', 'Times New Roman',
-        'Times', 'serif', 'Menlo', 'Monaco', 'Consolas', 'Courier New', 'monospace'];
-      if (systemFonts.some(function(sf) { return fontFamily.toLowerCase().includes(sf.toLowerCase()); })) return;
-
-      if (!document.querySelector('link[href*="fonts.googleapis.com"]')) {
-        var preconnect1 = document.createElement('link');
-        preconnect1.rel = 'preconnect';
-        preconnect1.href = 'https://fonts.googleapis.com';
-        document.head.appendChild(preconnect1);
-        var preconnect2 = document.createElement('link');
-        preconnect2.rel = 'preconnect';
-        preconnect2.href = 'https://fonts.gstatic.com';
-        preconnect2.crossOrigin = 'anonymous';
-        document.head.appendChild(preconnect2);
-      }
-
-      var linkId = 'google-font-' + fontFamily.replace(/\\s+/g, '-').toLowerCase();
-      if (!document.getElementById(linkId)) {
-        var link = document.createElement('link');
-        link.id = linkId;
-        link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontFamily) + ':wght@400;500;600;700&display=swap';
-        link.onerror = function() { console.error('[SuperDesign] Failed to load Google Font:', fontFamily); };
-        document.head.appendChild(link);
-      }
-      this.loadedFonts.add(fontFamily);
-    };
-
-    window.__SUPERDESIGN_DEPLOY__.loadedCustomFonts = new Set();
-    window.__SUPERDESIGN_DEPLOY__.loadCustomFont = function(fontInfo) {
-      if (!fontInfo || !fontInfo.family || !fontInfo.url) return;
-      if (this.loadedCustomFonts.has(fontInfo.family)) return;
-      var styleId = 'custom-font-' + fontInfo.family.replace(/[^a-zA-Z0-9]/g, '-');
-      if (document.getElementById(styleId)) return;
-      var style = document.createElement('style');
-      style.id = styleId;
-      style.textContent = '@font-face { ' +
-        'font-family: "' + fontInfo.family + '"; ' +
-        'src: url("' + fontInfo.url + '") format("' + (fontInfo.format || 'woff2') + '"); ' +
-        'font-weight: 100 900; font-style: normal; font-display: swap; }';
-      document.head.appendChild(style);
-      this.loadedCustomFonts.add(fontInfo.family);
-    };
-  
-    
-    // Theme sync
-    window.__SUPERDESIGN_DEPLOY__.applyTheme = function(payload, isDark) {
-      var root = document.documentElement;
-      var colorVars = isDark ? payload.dark : payload.light;
-      for (var name in colorVars) {
-        if (colorVars.hasOwnProperty(name)) {
-          root.style.setProperty(name, colorVars[name]);
-        }
-      }
-
-      if (payload.customFonts && Array.isArray(payload.customFonts)) {
-        payload.customFonts.forEach(function(fontInfo) {
-          window.__SUPERDESIGN_DEPLOY__.loadCustomFont(fontInfo);
-        });
-      }
-
-      if (payload.typography) {
-        var t = payload.typography;
-        if (t.fontSans && !t.fontSans.startsWith('Custom-')) window.__SUPERDESIGN_DEPLOY__.loadGoogleFont(t.fontSans);
-        if (t.fontSerif && !t.fontSerif.startsWith('Custom-')) window.__SUPERDESIGN_DEPLOY__.loadGoogleFont(t.fontSerif);
-        if (t.fontMono && !t.fontMono.startsWith('Custom-')) window.__SUPERDESIGN_DEPLOY__.loadGoogleFont(t.fontMono);
-
-        var formatFontValue = function(ff) {
-          if (!ff) return ff;
-          var first = ff.split(',')[0].trim().replace(/^["']|["']$/g, '');
-          return first.startsWith('var(') ? first : '"' + first + '"';
-        };
-        root.style.setProperty('--font-sans', formatFontValue(t.fontSans));
-        root.style.setProperty('--font-serif', formatFontValue(t.fontSerif));
-        root.style.setProperty('--font-mono', formatFontValue(t.fontMono));
-        root.style.setProperty('--font-size', t.fontSize);
-        root.style.setProperty('--line-height', t.lineHeight);
-        root.style.setProperty('--letter-spacing-body', t.letterSpacing);
-        root.style.setProperty('--letter-spacing-heading', t.headingLetterSpacing);
-        root.style.setProperty('--font-weight-regular', t.fontWeightRegular);
-        root.style.setProperty('--font-weight-bold', t.fontWeightBold);
-      }
-
-      if (payload.effects) {
-        root.style.setProperty('--radius', payload.effects.radius);
-        root.style.setProperty('--shadow', payload.effects.shadow);
-      }
-
-      if (isDark) { root.classList.add('dark'); } else { root.classList.remove('dark'); }
-    };
-  
-    
-    // Message listener
-    window.addEventListener('message', function(event) {
-      if (event.data && event.data.type === 'request-screenshot') {
-        if (window.__SUPERDESIGN_DEPLOY__) {
-          window.__SUPERDESIGN_DEPLOY__.captureScreenshot(event.data.requestId, event.data.autoCaptureId);
-        }
-      }
-
-      if (event.data && event.data.type === 'superdesign-theme-update') {
-        if (window.__SUPERDESIGN_DEPLOY__ && event.data.payload) {
-          var isDark = event.data.isDark || false;
-          window.__SUPERDESIGN_DEPLOY__.applyTheme(event.data.payload, isDark);
-          window.__SUPERDESIGN_DEPLOY__.sendMessage('theme-applied', { timestamp: Date.now(), isDark: isDark });
-        }
-      }
-
-      if (event.data && event.data.type === 'navigate-to-route') {
-        var route = event.data.route;
-        if (route) {
-          if (route === '/') {
-            if (window.location.hash) {
-              history.pushState(null, '', window.location.pathname + window.location.search);
-              window.dispatchEvent(new HashChangeEvent('hashchange'));
-            }
-          } else {
-            var newHash = '#' + route;
-            if (window.location.hash !== newHash) {
-              window.location.hash = route;
-            }
-          }
-        }
-      }
-    });
-  
-    
-    // Page lifecycle
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function() { window.__SUPERDESIGN_DEPLOY__.ready(); });
-    } else {
-      window.__SUPERDESIGN_DEPLOY__.ready();
-    }
-
-    function onPageFullyLoaded() {
-      requestAnimationFrame(function() {
-        requestAnimationFrame(function() {
-          setTimeout(function() {
-            window.__SUPERDESIGN_DEPLOY__.sendMessage('loaded', { timestamp: Date.now() });
-          }, 1500);
-          // Auto-capture disabled for this preview type
-        });
-      });
-    }
-
-    if (document.readyState === 'complete') {
-      onPageFullyLoaded();
-    } else {
-      window.addEventListener('load', onPageFullyLoaded);
-    }
-  
-  </script>
-
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://app.snipcart.com" />
     <link rel="preconnect" href="https://cdn.snipcart.com" />
     <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.css" />
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
-  </head>
-<body>
-    <div class="min-h-screen relative" data-sd-id="1">
-        <div class="noise-texture" data-sd-id="2"></div>
-        <div class="fixed inset-0 geometric-bg pointer-events-none" data-sd-id="3"></div>
 
-        <!-- Global Accent Borders -->
-        <div class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#b30000] to-transparent z-[60]" data-sd-id="4"></div>
-        <div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#b30000] to-transparent z-[60]" data-sd-id="5"></div>
+    <style>
+      * { border-radius: 0; }
+      html, body {
+        background-color: #ffffff;
+        color: #333333;
+        font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .kith-heading {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.08;
+      }
+      .kith-micro {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+      .btn-kith {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 120px;
+        padding: 12px 24px;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        border: 1px solid #333333;
+        transition: all 0.2s ease-in-out;
+        cursor: pointer;
+      }
+      .btn-kith-outline-light {
+        background: transparent;
+        border-color: #ffffff;
+        color: #ffffff;
+        backdrop-filter: blur(4px);
+      }
+      .btn-kith-outline-light:hover {
+        background: #ffffff;
+        color: #111111;
+      }
+      .btn-kith-outline-dark {
+        background: #ffffff;
+        border-color: #333333;
+        color: #333333;
+      }
+      .btn-kith-outline-dark:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #ffffff;
+      }
+      .btn-kith-solid-dark {
+        background: #111111;
+        border-color: #111111;
+        color: #ffffff;
+      }
+      .btn-kith-solid-dark:hover {
+        background: #333333;
+        border-color: #333333;
+      }
+      .kith-gradient-bottom {
+        background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 38%, rgba(0,0,0,0) 70%);
+      }
+      .kith-gradient-top {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0) 35%);
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-[#333333]">
+    <!-- Kith 3-Column Header -->
+    <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white border-b border-transparent">
+        <div class="w-full px-4 md:px-6 lg:px-8 h-14 grid grid-cols-[1fr,auto,1fr] items-center gap-4">
+            <div class="flex items-center justify-start gap-7">
+                <a href="index.html#shop" class="hidden lg:inline-block text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity">Shop</a>
+                <a href="index.html#manifesto" class="hidden lg:inline-block text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity">Manifesto</a>
+                <a href="events.html" class="hidden lg:inline-block text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity">Events</a>
+                <a href="blog.html" class="hidden lg:inline-block text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity">Archive</a>
+                <button type="button" id="mobile-menu-btn" aria-label="Menu" class="lg:hidden text-lg flex items-center">
+                    <iconify-icon icon="lucide:menu"></iconify-icon>
+                </button>
+            </div>
 
-        <!-- Navigation -->
-        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 py-10" data-sd-id="6">
-            <div class="container mx-auto px-10 flex items-center justify-between" data-sd-id="7">
-                <a href="index.html" id="nav-home" class="text-3xl font-display uppercase tracking-tighter text-white group flex items-center gap-2" data-sd-id="8">
-                    <span class="w-3 h-3 bg-[#b30000] rounded-full group-hover:scale-150 transition-transform" data-sd-id="9"></span>
-                    Politrickkks
-                </a>
-                
-                <div class="hidden lg:flex items-center space-x-12" data-sd-id="10">
-                    <a href="index.html#manifesto" id="link-manifesto" class="text-xs uppercase tracking-[0.3em] font-bold text-white/60 hover:text-[#b30000] transition-colors" data-sd-id="11">Manifesto</a>
-                    <a href="index.html#shop" id="link-resistance" class="text-xs uppercase tracking-[0.3em] font-bold text-white/60 hover:text-[#b30000] transition-colors" data-sd-id="12">Shop</a>
-                    <a href="events.html" id="link-voices" class="text-xs uppercase tracking-[0.3em] font-bold text-white/60 hover:text-[#b30000] transition-colors" data-sd-id="13">Events</a>
-                    <a href="blog.html" id="link-archive" class="text-xs uppercase tracking-[0.3em] font-bold text-white/60 hover:text-[#b30000] transition-colors" data-sd-id="14">Archive</a>
+            <a href="index.html" id="nav-home" class="bg-white text-[#111111] px-3 py-1 text-[13px] md:text-[14px] font-bold uppercase tracking-[0.18em] transition-colors">
+                Politrickkks
+            </a>
+
+            <div class="flex items-center justify-end gap-5">
+                <button type="button" id="user-btn" class="hidden md:inline-block text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity">
+                    <span id="user-btn-text">Account</span>
+                </button>
+                <button type="button" class="snipcart-checkout flex items-center gap-1.5 hover:opacity-60 transition-opacity" aria-label="Shopping Bag">
+                    <iconify-icon icon="lucide:shopping-bag" class="text-[18px]"></iconify-icon>
+                    <span class="snipcart-items-count text-[10px] font-semibold">0</span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-drawer" class="hidden lg:hidden bg-white text-[#333333] border-t border-[#e5e5e5] px-6 py-4">
+            <nav class="flex flex-col divide-y divide-[#e5e5e5] text-[11px] font-medium uppercase tracking-[0.2em]">
+                <a href="index.html#shop" class="py-3">Shop</a>
+                <a href="index.html#manifesto" class="py-3">Manifesto</a>
+                <a href="events.html" class="py-3">Events</a>
+                <a href="blog.html" class="py-3">Archive</a>
+                <a href="shipping.html" class="py-3">Shipping</a>
+                <a href="terms.html" class="py-3">Ethos &amp; Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Primary Full-Bleed Campaign Hero -->
+    <section class="relative w-full h-[84vh] min-h-[540px] max-h-[860px] bg-[#111111] overflow-hidden">
+        <img src="assets/Photoroom_20251227_215314.jpeg" alt="Politrickkks Campaign" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="kith-gradient-top absolute inset-0 pointer-events-none"></div>
+        <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 h-full w-full px-4 md:px-6 lg:px-8 pb-8 md:pb-12 flex flex-col items-center text-center justify-end lg:grid lg:grid-cols-[1.2fr,120px,1fr] lg:items-end lg:text-left gap-5">
+            <div class="flex flex-col gap-2 max-w-xl">
+                <span class="text-[10px] font-medium uppercase tracking-[0.22em] text-white/80">Harlem, NYC &nbsp;·&nbsp; <span id="current-time">10:45 AM</span></span>
+                <h1 class="kith-heading text-[36px] sm:text-[44px] lg:text-[52px] text-white">Unify. Resist. Clothe.</h1>
+                <p class="text-[13px] md:text-[14px] font-light text-white/85 leading-relaxed">
+                    Clothing as a manifesto. A platform for the culture, by the culture — the collective uniform for the modern movement.
+                </p>
+            </div>
+            <div class="hidden lg:block"></div>
+            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+                <a href="#shop" class="btn-kith btn-kith-outline-light">Shop Now</a>
+                <a href="#manifesto" class="btn-kith btn-kith-outline-light">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Collectives Carousel Strip -->
+    <section class="relative bg-white py-8 md:py-10 px-4 md:px-6 lg:px-8">
+        <div id="carousel-track" class="flex gap-3 md:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth">
+            <article class="snap-start shrink-0 w-[64%] sm:w-[42%] md:w-[30%] lg:w-[19.2%] group">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <button class="snipcart-add-item absolute top-3 right-3 w-8 h-8 bg-white border border-[#e5e5e5] flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors" data-item-id="product-1" data-item-price="65.00" data-item-name="Politrickkks Signature Shirt" data-item-url="/" aria-label="Quick add"><iconify-icon icon="lucide:plus"></iconify-icon></button>
+                    <img src="assets/shirt.jpg" alt="Politrickkks Signature Shirt" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
+                <div class="pt-3 flex justify-between gap-2 text-[12px]"><span>Politrickkks Signature Shirt</span><span class="text-[#666666]">$65.00</span></div>
+            </article>
+            <article class="snap-start shrink-0 w-[64%] sm:w-[42%] md:w-[30%] lg:w-[19.2%] group">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <button class="snipcart-add-item absolute top-3 right-3 w-8 h-8 bg-white border border-[#e5e5e5] flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors" data-item-id="product-2" data-item-price="180.00" data-item-name="Crimson Ones" data-item-url="/" aria-label="Quick add"><iconify-icon icon="lucide:plus"></iconify-icon></button>
+                    <img src="assets/crimson 1s.png" alt="Crimson Ones" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex justify-between gap-2 text-[12px]"><span>Crimson Ones</span><span class="text-[#666666]">$180.00</span></div>
+            </article>
+            <article class="snap-start shrink-0 w-[64%] sm:w-[42%] md:w-[30%] lg:w-[19.2%] group">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <button class="snipcart-add-item absolute top-3 right-3 w-8 h-8 bg-white border border-[#e5e5e5] flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors" data-item-id="product-3" data-item-price="220.00" data-item-name="Multi-Color Retros" data-item-url="/" aria-label="Quick add"><iconify-icon icon="lucide:plus"></iconify-icon></button>
+                    <img src="assets/jordan multi colored.png" alt="Multi-Color Retros" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex justify-between gap-2 text-[12px]"><span>Multi-Color Retros</span><span class="text-[#666666]">$220.00</span></div>
+            </article>
+            <article class="snap-start shrink-0 w-[64%] sm:w-[42%] md:w-[30%] lg:w-[19.2%] group">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <button class="snipcart-add-item absolute top-3 right-3 w-8 h-8 bg-white border border-[#e5e5e5] flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors" data-item-id="product-4" data-item-price="190.00" data-item-name="RWB Edition" data-item-url="/" aria-label="Quick add"><iconify-icon icon="lucide:plus"></iconify-icon></button>
+                    <img src="assets/rwb blacks troke.png" alt="RWB Edition" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex justify-between gap-2 text-[12px]"><span>RWB Edition</span><span class="text-[#666666]">$190.00</span></div>
+            </article>
+            <article class="snap-start shrink-0 w-[64%] sm:w-[42%] md:w-[30%] lg:w-[19.2%] group">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <button class="snipcart-add-item absolute top-3 right-3 w-8 h-8 bg-white border border-[#e5e5e5] flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors" data-item-id="product-5" data-item-price="190.00" data-item-name="Blue Heart Collection" data-item-url="/" aria-label="Quick add"><iconify-icon icon="lucide:plus"></iconify-icon></button>
+                    <img src="assets/blue heart black stroke.png" alt="Blue Heart Collection" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex justify-between gap-2 text-[12px]"><span>Blue Heart Collection</span><span class="text-[#666666]">$190.00</span></div>
+            </article>
+        </div>
+        <div class="mt-8 flex justify-center">
+            <a href="#shop" class="btn-kith btn-kith-outline-dark">Shop All</a>
+        </div>
+    </section>
 
-                <a href="#join" id="link-cta" class="relative group overflow-hidden px-10 py-4 bg-[#b30000] rounded-full" data-sd-id="15">
-                    <span class="relative z-10 text-xs font-bold uppercase tracking-widest text-[#580000]" data-sd-id="16">Join The Front</span>
-                    <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" data-sd-id="17"></div>
-                </a>
+    <!-- Secondary Campaign Hero: Manifesto -->
+    <section id="manifesto" class="relative w-full h-[70vh] min-h-[480px] max-h-[760px] bg-[#111111] overflow-hidden">
+        <img src="assets/Photoroom_20251208_114324.jpeg" alt="The Ancestors Varsity Jacket" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 h-full w-full px-4 md:px-6 lg:px-8 pb-8 md:pb-12 flex flex-col items-center text-center justify-end lg:grid lg:grid-cols-[1.2fr,120px,1fr] lg:items-end lg:text-left gap-5">
+            <div class="flex flex-col gap-2 max-w-xl">
+                <span class="text-[10px] font-medium uppercase tracking-[0.22em] text-white/80">Manifesto</span>
+                <h2 class="kith-heading text-[32px] sm:text-[40px] lg:text-[46px] text-white">The Power of the Collective</h2>
+                <p class="text-[13px] md:text-[14px] font-light text-white/85 leading-relaxed">
+                    "We don't just sell clothes; we equip movements. Every thread is a conversation about sovereignty, dignity, and the future of our heritage."
+                </p>
             </div>
-        </nav>
-
-        <!-- Hero -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-40 pb-24" data-sd-id="18">
-            <!-- Background Atmosphere -->
-            <div class="absolute inset-0 z-0" data-sd-id="19">
-                <div class="absolute inset-0 bg-[#580000]/30 mix-blend-multiply" data-sd-id="20"></div>
-                <img src="https://images.unsplash.com/photo-1577744486770-020ab432da67?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" alt="Resistance" class="w-full h-full object-cover grayscale brightness-[0.3]" data-sd-id="21" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1a1a1a/888?text=Image';">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/50" data-sd-id="22"></div>
+            <div class="hidden lg:block"></div>
+            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+                <a href="blog.html" class="btn-kith btn-kith-outline-light">Read Archive</a>
+                <a href="events.html" class="btn-kith btn-kith-outline-light">View Events</a>
             </div>
+        </div>
+    </section>
 
-            <!-- Floating Artistic Layers -->
-            <div class="absolute -left-[5%] top-[10%] w-[45vw] max-w-[700px] z-10 opacity-60 animate-float mix-blend-screen overflow-hidden" data-sd-id="23">
-                 <img src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&amp;height=1320" alt="Hand Up" class="w-full h-auto drop-shadow-[0_0_50px_rgba(197,160,89,0.3)] filter sepia-[0.5] hue-rotate-[320deg]" data-sd-id="24" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1a1a1a/888?text=Image';">
+    <!-- Full Shop Grid (All 10 Snipcart Items) -->
+    <section id="shop" class="bg-white py-14 md:py-20 px-4 md:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#e5e5e5]">
+            <div>
+                <span class="kith-micro text-[#666666] block mb-2">Collection</span>
+                <h2 class="kith-heading text-[30px] md:text-[38px] text-[#111111]">Core Collectives</h2>
             </div>
-            
-            <div class="absolute -right-[5%] bottom-[5%] w-[40vw] max-w-[650px] z-10 opacity-60 animate-float mix-blend-screen" style="animation-delay: -5s;" data-sd-id="25">
-                 <img src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&amp;height=1002" alt="Embrace" class="w-full h-auto drop-shadow-[0_0_50px_rgba(88,0,0,0.5)] filter sepia-[0.8] hue-rotate-[300deg]" data-sd-id="26" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1a1a1a/888?text=Image';">
-            </div>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-[#666666]">10 Pieces</span>
+        </div>
 
-            <!-- Hero Text -->
-            <div class="container mx-auto px-10 relative z-20 text-center" data-sd-id="27">
-                <div class="max-w-6xl mx-auto" data-sd-id="28">
-                    <div class="reveal mb-8 inline-block px-4 py-2 border border-[#b30000]/30 rounded-full" data-sd-id="29">
-                        <span class="text-[10px] uppercase tracking-[0.5em] text-[#b30000] font-bold" data-sd-id="30">Built for the Unbroken</span>
-                    </div>
-                    
-                    <div class="reveal" style="transition-delay: 200ms;" data-sd-id="31">
-                        <h1 class="text-[8vw] md:text-[7vw] leading-[0.85] font-display text-white mb-10" data-sd-id="32">
-                            UNIFY. <br>
-                            <span class="text-[#b30000] italic" data-sd-id="33">RESIST.</span> <br>
-                            CLOTHE.
-                        </h1>
-                    </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-8 md:gap-x-4 md:gap-y-10">
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/shirt.jpg" alt="Politrickkks Signature Shirt" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Signature Shirt</span><span class="text-[#666666]">$65.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-1" data-item-price="65.00" data-item-name="Politrickkks Signature Shirt" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/crimson 1s.png" alt="Crimson Ones" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Crimson Ones</span><span class="text-[#666666]">$180.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-2" data-item-price="180.00" data-item-name="Crimson Ones" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/jordan multi colored.png" alt="Multi-Color Retros" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Multi-Color Retros</span><span class="text-[#666666]">$220.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-3" data-item-price="220.00" data-item-name="Multi-Color Retros" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/rwb blacks troke.png" alt="RWB Edition" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>RWB Edition</span><span class="text-[#666666]">$190.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-4" data-item-price="190.00" data-item-name="RWB Edition" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/blue heart black stroke.png" alt="Blue Heart Collection" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Blue Heart Collection</span><span class="text-[#666666]">$190.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-5" data-item-price="190.00" data-item-name="Blue Heart Collection" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/concord 1s blacks stroke.png" alt="Concord Series" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Concord Series</span><span class="text-[#666666]">$210.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-6" data-item-price="210.00" data-item-name="Concord Series" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/crimson 1s heart.png" alt="Crimson Heart Edition" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Crimson Heart Edition</span><span class="text-[#666666]">$220.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-7" data-item-price="220.00" data-item-name="Crimson Heart Edition" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/pink snake skin 11s heart.png" alt="Pink Venom Elevens" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Pink Venom Elevens</span><span class="text-[#666666]">$250.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-8" data-item-price="250.00" data-item-name="Pink Venom Elevens" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/snake skin 11 heart.png" alt="Onyx Snake Elevens" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Onyx Snake Elevens</span><span class="text-[#666666]">$240.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-9" data-item-price="240.00" data-item-name="Onyx Snake Elevens" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] p-6 flex items-center justify-center overflow-hidden">
+                    <img src="assets/rwb white stroke.png" alt="RWB White Edition" class="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>RWB White Edition</span><span class="text-[#666666]">$190.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="product-10" data-item-price="190.00" data-item-name="RWB White Edition" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+        </div>
+    </section>
 
-                    <div class="reveal max-w-2xl mx-auto" style="transition-delay: 400ms;" data-sd-id="34">
-                        <p class="text-lg md:text-xl text-white/70 font-light leading-relaxed mb-12" data-sd-id="35">
-                            Clothing as a manifesto. A platform for the culture, by the culture. Politrickkks is the collective uniform for the modern revolution.
-                        </p>
-                    </div>
-
-                    <div class="reveal flex flex-col md:flex-row items-center justify-center gap-8" style="transition-delay: 600ms;" data-sd-id="36">
-                        <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] font-bold text-[#b30000]" data-sd-id="37">
-                            <iconify-icon icon="lucide:map-pin" class="text-lg"></iconify-icon>
-                            <span data-sd-id="38">Harlem, NYC</span>
-                        </div>
-                        <div class="w-12 h-[1px] bg-white/10 hidden md:block" data-sd-id="39"></div>
-                        <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] font-bold text-white" data-sd-id="40">
-                            <iconify-icon icon="lucide:clock" class="text-lg"></iconify-icon>
-                            <span id="current-time" data-sd-id="41">10:45 AM</span>
-                        </div>
-                    </div>
+    <!-- 3D Model Viewer Section (Preserved from commit a7ba76f) -->
+    <section id="gallery" class="bg-[#f2f2f2] border-y border-[#e5e5e5] py-14 md:py-20 px-4 md:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr,1.4fr] gap-8 lg:gap-12 items-center">
+            <div class="flex flex-col gap-4">
+                <span class="kith-micro text-[#666666]">Digital Exhibition</span>
+                <h2 class="kith-heading text-[32px] md:text-[42px] text-[#111111]">Exclusive 3D Collection</h2>
+                <p class="text-[13px] md:text-[14px] font-light text-[#555555] leading-relaxed max-w-md">
+                    Inspect our archival centerpiece in full 360° detail. Drag to rotate, scroll to zoom, or launch AR on supported devices.
+                </p>
+                <div class="pt-2">
+                    <a href="#shop" class="btn-kith btn-kith-outline-dark">Explore Collection</a>
                 </div>
             </div>
-        </section>
-
-        <!-- 3D Model Viewer Section -->
-        <section class="py-20 bg-black flex justify-center items-center">
-            <div class="w-full max-w-4xl h-[600px] flex flex-col items-center">
-                <h2 class="text-4xl font-display text-white mb-8">Exclusive 3D Collection</h2>
-                <model-viewer 
-                    src="https://holoengine1.com/hologram-creation/assets/holo-mt3plmdh.glb" 
-                    auto-rotate 
-                    camera-controls 
-                    ar 
+            <div class="w-full h-[420px] md:h-[520px] bg-white border border-[#e5e5e5] relative">
+                <model-viewer
+                    src="https://holoengine1.com/hologram-creation/assets/holo-mt3plmdh.glb"
+                    auto-rotate
+                    camera-controls
+                    ar
                     shadow-intensity="1"
                     style="width: 100%; height: 100%;"
                 ></model-viewer>
+                <span class="absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.16em] text-[#666666] bg-white/90 px-2 py-1 border border-[#e5e5e5] pointer-events-none">Interactive 3D · Drag to Rotate</span>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Manifesto Section -->
-        <section id="manifesto" class="py-40 relative bg-[#080808]" data-sd-id="42">
-            <div class="container mx-auto px-10" data-sd-id="43">
-                <div class="flex flex-col lg:flex-row items-center gap-20" data-sd-id="44">
-                    <div class="w-full lg:w-1/2 reveal" data-sd-id="45">
-                        <div class="relative" data-sd-id="46">
-                            <div class="absolute -top-10 -left-10 text-[200px] leading-none font-display opacity-[0.03] pointer-events-none text-[#b30000]" data-sd-id="47">P</div>
-                            <h2 class="text-6xl md:text-8xl font-display text-white mb-10 leading-none" data-sd-id="48">
-                                The Power <br>
-                                of the <span class="text-[#580000] italic underline decoration-[#b30000]" data-sd-id="49">Collective</span>
-                            </h2>
-                        </div>
-                        <p class="text-xl md:text-2xl text-white/50 leading-relaxed font-light mb-12 italic" data-sd-id="50">
-                            "We don't just sell clothes; we equip movements. Every thread is a conversation about sovereignty, dignity, and the future of our heritage."
-                        </p>
-                        <div class="h-[2px] w-40 bg-[#b30000]" data-sd-id="51"></div>
-                    </div>
-                    
-                    <div class="w-full lg:w-1/2 grid grid-cols-2 gap-4 reveal" style="transition-delay: 300ms;" data-sd-id="52">
-                        <div class="aspect-square bg-[#580000] p-10 flex flex-col justify-end group hover:bg-[#b30000] transition-colors duration-500" data-sd-id="53">
-                            <iconify-icon icon="lucide:flame" class="text-4xl mb-4 text-[#b30000] group-hover:text-[#580000]"></iconify-icon>
-                            <h3 class="text-2xl font-display uppercase leading-tight group-hover:text-[#580000]" data-sd-id="54">Radical <br>Truth</h3>
-                        </div>
-                        <div class="aspect-square border border-white/10 p-10 flex flex-col justify-end group hover:border-[#b30000] transition-colors" data-sd-id="55">
-                            <iconify-icon icon="lucide:users" class="text-4xl mb-4 text-[#b30000]"></iconify-icon>
-                            <h3 class="text-2xl font-display uppercase leading-tight" data-sd-id="56">Community <br>First</h3>
-                        </div>
-                        <div class="aspect-square border border-white/10 p-10 flex flex-col justify-end group hover:border-[#b30000] transition-colors" data-sd-id="57">
-                            <iconify-icon icon="lucide:scroll-text" class="text-4xl mb-4 text-[#b30000]"></iconify-icon>
-                            <h3 class="text-2xl font-display uppercase leading-tight" data-sd-id="58">Cultural <br>Heritage</h3>
-                        </div>
-                        <div class="aspect-square bg-[#b30000] p-10 flex flex-col justify-end group hover:bg-[#580000] transition-colors duration-500" data-sd-id="59">
-                            <iconify-icon icon="lucide:shield-check" class="text-4xl mb-4 text-[#580000] group-hover:text-[#b30000]"></iconify-icon>
-                            <h3 class="text-2xl font-display uppercase leading-tight text-[#580000] group-hover:text-[#b30000]" data-sd-id="60">Absolute <br>Quality</h3>
-                        </div>
-                    </div>
+    <!-- 2x2 Editorial Grid -->
+    <section class="bg-white py-3 px-2 md:px-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
+            <a href="blog.html" class="relative aspect-[4/3] md:aspect-[5/4] overflow-hidden bg-[#111111] group block">
+                <img src="assets/Photoroom_20251227_215314.jpeg" alt="Radical Truth" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5 md:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div><h3 class="kith-heading text-[26px] md:text-[32px] text-white">Radical Truth</h3><p class="text-[12px] font-light text-white/85 mt-1">Unfiltered storytelling stitched into heavyweight silhouettes.</p></div>
+                    <span class="btn-kith btn-kith-outline-light shrink-0 w-fit">Explore Archive</span>
                 </div>
+            </a>
+            <a href="events.html" class="relative aspect-[4/3] md:aspect-[5/4] overflow-hidden bg-[#111111] group block">
+                <img src="assets/Photoroom_20260111_155709.jpeg" alt="Community First" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5 md:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div><h3 class="kith-heading text-[26px] md:text-[32px] text-white">Community First</h3><p class="text-[12px] font-light text-white/85 mt-1">Pop-ups, panels, and gatherings rooted in Harlem, NYC.</p></div>
+                    <span class="btn-kith btn-kith-outline-light shrink-0 w-fit">View Events</span>
+                </div>
+            </a>
+            <a href="#manifesto" class="relative aspect-[4/3] md:aspect-[5/4] overflow-hidden bg-[#111111] group block">
+                <img src="assets/Photoroom_20251226_203821.jpeg" alt="Cultural Heritage" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5 md:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div><h3 class="kith-heading text-[26px] md:text-[32px] text-white">Cultural Heritage</h3><p class="text-[12px] font-light text-white/85 mt-1">Archival references reimagined for the modern uniform.</p></div>
+                    <span class="btn-kith btn-kith-outline-light shrink-0 w-fit">Read Manifesto</span>
+                </div>
+            </a>
+            <a href="#shop" class="relative aspect-[4/3] md:aspect-[5/4] overflow-hidden bg-[#111111] group block">
+                <img src="assets/IMG_8032.jpeg" alt="Absolute Quality" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5 md:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div><h3 class="kith-heading text-[26px] md:text-[32px] text-white">Absolute Quality</h3><p class="text-[12px] font-light text-white/85 mt-1">Cut, sewn, and finished with obsessive material restraint.</p></div>
+                    <span class="btn-kith btn-kith-outline-light shrink-0 w-fit">Shop Core</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Kith Off-White Multi-Column Footer -->
+    <footer class="bg-[#f2f2f2] text-[#333333] border-t border-[#e5e5e5] px-4 md:px-6 lg:px-8 pt-10 pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.6fr,1fr,1fr,1fr,1fr] gap-8 lg:gap-10">
+            <div>
+                <h3 class="kith-micro text-[#111111] mb-4">Join Our List</h3>
+                <form onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-[11px] text-[#333333] py-2\'>Thank you. You are on the list.</p>';" class="flex w-full max-w-md">
+                    <input type="email" required placeholder="Email Address" class="flex-1 bg-white border border-[#cccccc] border-r-0 px-3 py-2.5 text-[11px] text-[#333333] placeholder:text-[#888888] focus:outline-none focus:border-[#111111]" />
+                    <button type="submit" class="bg-[#222222] text-white text-[10px] font-semibold uppercase tracking-[0.14em] px-5 py-2.5 hover:bg-black transition-colors">Submit</button>
+                </form>
+                <p class="mt-3 text-[10px] leading-relaxed text-[#666666]">Receive strategic updates and exclusive drop access.</p>
             </div>
-        </section>
-
-        
-        <!-- Shop Grid Section -->
-        <section id="shop" class="py-48 relative overflow-hidden" data-sd-id="shop-section">
-            <div class="container mx-auto px-10 relative z-10" data-sd-id="shop-container">
-                <div class="reveal text-center mb-32" data-sd-id="shop-header">
-                    <h2 class="text-7xl md:text-9xl font-display text-white" data-sd-id="shop-title">
-                        Core <br>
-                        <span class="italic text-[#b30000]" data-sd-id="shop-title-span">Collectives</span>
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10" data-sd-id="shop-grid">
-                    <!-- Item 1: Shirt -->
-                    <div class="parallax-down" data-sd-id="shop-item-1">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 relative">
-                                <img src="assets/shirt.jpg" alt="Shirt" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                                <div class="absolute top-4 right-4 bg-[#580000] text-[#b30000] text-[10px] font-bold uppercase tracking-widest py-1 px-3 rounded-full">New</div>
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Politrickkks <br> Signature Shirt</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Every thread is a conversation.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$65.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-1"
-    data-item-price="65.00"
-    data-item-name="Item 1"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 2: Crimson 1s -->
-                    <div class="parallax-up" style="animation-delay: 100ms;" data-sd-id="shop-item-2">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/crimson 1s.png" alt="Crimson 1s" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700 filter drop-shadow-[0_10px_20px_rgba(88,0,0,0.3)]">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Crimson <br> Ones</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Walk the talk.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$180.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-2"
-    data-item-price="180.00"
-    data-item-name="Item 2"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 3: Jordan Multi Colored -->
-                    <div class="parallax-down" style="animation-delay: 200ms;" data-sd-id="shop-item-3">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/jordan multi colored.png" alt="Jordan Multi Colored" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700 drop-shadow-2xl">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Multi-Color <br> Retros</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Vibrant heritage.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$220.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-3"
-    data-item-price="220.00"
-    data-item-name="Item 3"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 4: RWB Black Stroke -->
-                    <div class="parallax-up" style="animation-delay: 300ms;" data-sd-id="shop-item-4">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/rwb blacks troke.png" alt="RWB Black Stroke" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700 filter invert opacity-80">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">RWB <br> Edition</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Structural silhouette.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$190.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-4"
-    data-item-price="190.00"
-    data-item-name="Item 4"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 5: Blue Heart Black Stroke -->
-                    <div class="parallax-down" style="animation-delay: 100ms;" data-sd-id="shop-item-5">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/blue heart black stroke.png" alt="Blue Heart Black Stroke" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Blue Heart <br> Collection</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Stand firm.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$190.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-5"
-    data-item-price="190.00"
-    data-item-name="Item 5"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 6: Concord 1s Black Stroke -->
-                    <div class="parallax-up" style="animation-delay: 200ms;" data-sd-id="shop-item-6">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/concord 1s blacks stroke.png" alt="Concord 1s Black Stroke" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Concord <br> Series</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Iconic heritage.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$210.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-6"
-    data-item-price="210.00"
-    data-item-name="Item 6"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 7: Crimson 1s Heart -->
-                    <div class="parallax-down" style="animation-delay: 300ms;" data-sd-id="shop-item-7">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/crimson 1s heart.png" alt="Crimson 1s Heart" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Crimson <br> Heart Edition</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Wear it on your sleeve.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$220.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-7"
-    data-item-price="220.00"
-    data-item-name="Item 7"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 8: Pink Snake Skin 11s Heart -->
-                    <div class="parallax-up" style="animation-delay: 100ms;" data-sd-id="shop-item-8">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/pink snake skin 11s heart.png" alt="Pink Snake Skin 11s Heart" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Pink Venom <br> Elevens</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Exotic movement.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$250.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-8"
-    data-item-price="250.00"
-    data-item-name="Item 8"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 9: Snake Skin 11 Heart -->
-                    <div class="parallax-down" style="animation-delay: 200ms;" data-sd-id="shop-item-9">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/snake skin 11 heart.png" alt="Snake Skin 11 Heart" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">Onyx Snake <br> Elevens</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Classic luxury.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$240.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-9"
-    data-item-price="240.00"
-    data-item-name="Item 9"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-
-                    <!-- Item 10: RWB White Stroke -->
-                    <div class="parallax-up" style="animation-delay: 300ms;" data-sd-id="shop-item-10">
-                        <div class="reveal bg-[#111] border border-white/5 rounded-[2.5rem] p-8 flex flex-col group cursor-pointer hover:border-[#b30000]/40 transition-all duration-500 h-full">
-                            <div class="aspect-square rounded-2xl overflow-hidden mb-8 bg-white/5 p-4 flex items-center justify-center">
-                                <img src="assets/rwb white stroke.png" alt="RWB White Stroke" class="w-full h-auto object-contain group-hover:scale-110 transition-transform duration-700">
-                            </div>
-                            <h3 class="text-3xl font-display text-white mb-2 leading-tight">RWB White <br> Edition</h3>
-                            <p class="text-white/40 text-sm leading-relaxed mb-6 flex-grow">Crisp and clean.</p>
-                            <div class="flex items-center justify-between border-t border-white/10 pt-6">
-                                <span class="text-xl font-bold text-[#b30000]">$190.00</span>
-                                <button class="snipcart-add-item text-xs font-bold uppercase tracking-widest text-white group-hover:text-[#b30000] transition-colors flex items-center gap-2"
-    data-item-id="product-10"
-    data-item-price="190.00"
-    data-item-name="Item 10"
-    data-item-url="/"
-    >Add To Cart <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <h3 class="kith-micro text-[#111111] mb-4">Learn</h3>
+                <ul class="flex flex-col gap-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    <li><a href="index.html#manifesto" class="hover:text-[#111111]">Manifesto</a></li>
+                    <li><a href="index.html#gallery" class="hover:text-[#111111]">3D Gallery</a></li>
+                    <li><a href="blog.html" class="hover:text-[#111111]">Archive</a></li>
+                </ul>
             </div>
-
-            <!-- Background Pattern Decorative -->
-            <div class="absolute bottom-0 left-0 w-full h-[500px] bg-gradient-to-t from-[#580000]/10 to-transparent pointer-events-none" data-sd-id="shop-pattern"></div>
-        </section>
-
-
-        <!-- CTA Footer -->
-        <footer class="pt-40 pb-20 bg-[#050505] relative overflow-hidden border-t border-[#b30000]/10" data-sd-id="98">
-            <div class="container mx-auto px-10 relative z-10" data-sd-id="99">
-                <div class="flex flex-col lg:flex-row justify-between items-start gap-20" data-sd-id="100">
-                    <div class="max-w-2xl" data-sd-id="101">
-                        <h2 class="text-5xl md:text-7xl font-display text-white mb-10 leading-tight uppercase" data-sd-id="102">
-                            Join the <br><span class="text-[#b30000]" data-sd-id="103">Resistance</span> Movement.
-                        </h2>
-                        <div class="flex flex-col sm:flex-row gap-6 items-stretch sm:items-center" data-sd-id="104">
-                            <input type="email" placeholder="Enter your transmission..." class="bg-[#111] border border-white/10 rounded-full px-8 py-5 text-white focus:outline-none focus:border-[#b30000] transition-colors w-full sm:w-80" data-sd-id="105">
-                            <button class="px-10 py-5 bg-[#580000] text-white font-bold uppercase text-xs tracking-widest rounded-full hover:bg-[#b30000] hover:text-[#580000] transition-all" data-sd-id="106">
-                                Subscribe
-                            </button>
-                        </div>
-                        <p class="mt-6 text-white/30 text-[10px] uppercase tracking-widest" data-sd-id="107">Receive strategic updates and exclusive drop access.</p>
-                    </div>
-                    
-                    <div class="flex flex-col lg:items-end gap-16" data-sd-id="108">
-                        <div class="flex gap-10" data-sd-id="109">
-                            <a href="#" id="social-ig" class="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="110"><iconify-icon icon="mdi:instagram"></iconify-icon></a>
-                            <a href="#" id="social-tw" class="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="111"><iconify-icon icon="mdi:twitter"></iconify-icon></a>
-                            <a href="#" id="social-li" class="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="112"><iconify-icon icon="mdi:linkedin"></iconify-icon></a>
-                        </div>
-                        <div class="text-right" data-sd-id="113">
-                            <p class="text-[10vw] font-display text-[#b30000]/5 leading-none select-none" data-sd-id="114">POLITRICKKKS</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-40 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6" data-sd-id="115">
-                    <p class="text-[10px] uppercase tracking-widest text-white/20" data-sd-id="116">© 2024 Politrickkks Studio. All Power to the People.</p>
-                    <div class="flex gap-8 text-[10px] uppercase tracking-widest text-white/20" data-sd-id="117">
-                        <a href="shipping.html" id="legal-ship" class="hover:text-white transition-colors" data-sd-id="118">Shipping</a>
-                        <a href="privacy.html" id="legal-privacy" class="hover:text-white transition-colors" data-sd-id="119">Privacy</a>
-                        <a href="terms.html" id="legal-ethos" class="hover:text-white transition-colors" data-sd-id="120">Ethos</a>
-                    </div>
-                </div>
+            <div>
+                <h3 class="kith-micro text-[#111111] mb-4">Politrickkks</h3>
+                <ul class="flex flex-col gap-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    <li><a href="index.html#shop" class="hover:text-[#111111]">Shop All</a></li>
+                    <li><a href="events.html" class="hover:text-[#111111]">Tours &amp; Events</a></li>
+                    <li><a href="events.html" class="hover:text-[#111111]">Harlem, NYC</a></li>
+                </ul>
             </div>
-        </footer>
-    </div>
+            <div>
+                <h3 class="kith-micro text-[#111111] mb-4">Policies</h3>
+                <ul class="flex flex-col gap-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    <li><a href="shipping.html" id="legal-ship" class="hover:text-[#111111]">Shipping &amp; Returns</a></li>
+                    <li><a href="privacy.html" id="legal-privacy" class="hover:text-[#111111]">Privacy Policy</a></li>
+                    <li><a href="terms.html" id="legal-ethos" class="hover:text-[#111111]">Ethos &amp; Terms</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="kith-micro text-[#111111] mb-4">Follow Us</h3>
+                <ul class="flex flex-col gap-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    <li><a href="#" id="social-ig" class="hover:text-[#111111]">Instagram</a></li>
+                    <li><a href="#" id="social-tw" class="hover:text-[#111111]">Twitter</a></li>
+                    <li><a href="#" id="social-li" class="hover:text-[#111111]">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-[#d9d9d9] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[10px] uppercase tracking-[0.1em] text-[#666666]">
+            <div class="flex flex-wrap gap-x-6 gap-y-2">
+                <span>Select Site: Politrickkks.com</span>
+                <span>Currency: US / $</span>
+            </div>
+            <div class="flex flex-wrap gap-x-6 gap-y-2">
+                <span>© 2026 Politrickkks Studio</span>
+                <a href="#" id="admin-login-link" class="hover:text-[#111111]">Admin Login</a>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        // Intersection Observer for Reveal Animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
+      const nav = document.getElementById('main-nav');
+      const logo = document.getElementById('nav-home');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const forceSolid = nav && nav.dataset.solid === 'true';
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Parallax Effect
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            document.querySelectorAll('.parallax-up').forEach(el => {
-                el.style.setProperty('--y-up', `${scrolled * -0.05}px`);
-            });
-            document.querySelectorAll('.parallax-down').forEach(el => {
-                el.style.setProperty('--y-down', `${scrolled * 0.05}px`);
-            });
-
-            // Navbar Shrink
-            const nav = document.getElementById('main-nav');
-            if (scrolled > 50) {
-                nav.classList.add('py-6', 'bg-[#050505]/90', 'backdrop-blur-md', 'border-b', 'border-[#b30000]/20');
-                nav.classList.remove('py-10');
-            } else {
-                nav.classList.remove('py-6', 'bg-[#050505]/90', 'backdrop-blur-md', 'border-b', 'border-[#b30000]/20');
-                nav.classList.add('py-10');
-            }
-        });
-
-        // Clock Function
-        function updateClock() {
-            const el = document.getElementById('current-time');
-            const now = new Date();
-            el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+      function syncHeader() {
+        const solid = forceSolid || window.scrollY > 40 || (mobileDrawer && !mobileDrawer.classList.contains('hidden'));
+        if (!nav || !logo) return;
+        if (solid) {
+          nav.classList.remove('bg-transparent', 'text-white', 'border-transparent');
+          nav.classList.add('bg-white', 'text-[#333333]', 'border-[#e5e5e5]');
+          logo.classList.remove('bg-white', 'text-[#111111]');
+          logo.classList.add('bg-[#111111]', 'text-white');
+        } else {
+          nav.classList.add('bg-transparent', 'text-white', 'border-transparent');
+          nav.classList.remove('bg-white', 'text-[#333333]', 'border-[#e5e5e5]');
+          logo.classList.add('bg-white', 'text-[#111111]');
+          logo.classList.remove('bg-[#111111]', 'text-white');
         }
-        setInterval(updateClock, 1000);
-        updateClock();
+      }
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('hidden');
+          syncHeader();
+        });
+      }
+      syncHeader();
+
+      function updateClock() {
+        const el = document.getElementById('current-time');
+        if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
     </script>
 
-<!-- Supabase Auth Integration -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  // Placeholder Supabase Credentials - USER MUST REPLACE THESE
-  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-  
-  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <!-- Supabase Auth Modal (Kith Minimalist Monochrome Style) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+      const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+      const sbClient = (window.supabase && SUPABASE_URL.startsWith('http'))
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    // Inject UI Elements
-    const authUI = `
-      <div id="auth-modal" class="fixed inset-0 bg-black/80 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="gradient-card-burgundy max-w-md w-full p-8 rounded-2xl border border-[#b30000]/30 relative">
-          <button id="close-auth" class="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-          
-          <h2 class="font-display text-3xl mb-2 text-white" id="auth-title">Sign In</h2>
-          <p class="text-[#b30000] mb-8" id="auth-subtitle">Access your cultural hub</p>
-          
-          <form id="auth-form" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium text-white/80 mb-1">Email</label>
-              <input type="email" id="auth-email" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#b30000] transition-colors">
+      document.addEventListener('DOMContentLoaded', async () => {
+        const authUI = `
+          <div id="auth-modal" class="fixed inset-0 bg-black/50 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-[2px]">
+            <div class="bg-white max-w-md w-full p-8 border border-[#e5e5e5] relative text-[#333333]">
+              <button id="close-auth" class="absolute top-4 right-4 text-[#666666] hover:text-[#111111]" aria-label="Close">
+                <iconify-icon icon="lucide:x" class="text-xl"></iconify-icon>
+              </button>
+              <span class="kith-micro text-[#666666] block mb-2">Account</span>
+              <h2 class="kith-heading text-[32px] text-[#111111] mb-6" id="auth-title">Sign In</h2>
+              <form id="auth-form" class="space-y-4">
+                <div>
+                  <label class="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555] mb-1.5">Email</label>
+                  <input type="email" id="auth-email" required class="w-full bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555] mb-1.5">Password</label>
+                  <input type="password" id="auth-password" required class="w-full bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]">
+                </div>
+                <div id="auth-error" class="text-[12px] text-[#991b1b] hidden bg-[#fef2f2] p-3 border border-[#fecaca]"></div>
+                <button type="submit" class="btn-kith btn-kith-solid-dark w-full mt-2"><span id="auth-submit-text">Sign In</span></button>
+              </form>
+              <div class="mt-6 text-center text-[11px] text-[#666666]">
+                <span id="auth-toggle-text">Don't have an account?</span>
+                <button id="auth-toggle-btn" class="text-[#111111] underline underline-offset-4 ml-1 font-medium">Sign Up</button>
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-medium text-white/80 mb-1">Password</label>
-              <input type="password" id="auth-password" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#b30000] transition-colors">
-            </div>
-            
-            <div id="auth-error" class="text-red-400 text-sm hidden bg-red-400/10 p-3 rounded-lg border border-red-400/20"></div>
-            
-            <button type="submit" class="w-full bg-[#b30000] text-black font-bold py-3 rounded-lg hover:bg-white transition-colors mt-4">
-              <span id="auth-submit-text">Sign In</span>
-            </button>
-          </form>
-          
-          <div class="mt-6 text-center text-sm text-white/60">
-            <span id="auth-toggle-text">Don't have an account?</span>
-            <button id="auth-toggle-btn" class="text-[#b30000] hover:text-white ml-1 font-medium transition-colors">Sign Up</button>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Floating User Button -->
-      <button id="user-btn" class="fixed bottom-6 left-6 z-[100] gradient-card-red text-black px-6 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
-        <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
-        <span id="user-btn-text">Sign In</span>
-      </button>
-      <button class="snipcart-checkout fixed bottom-6 left-48 z-[100] bg-[#111] border border-[#b30000]/40 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
-        <iconify-icon icon="lucide:shopping-cart" class="text-xl"></iconify-icon>
-        <span>Cart</span>
-        <span class="snipcart-items-count bg-[#b30000] text-black text-xs px-2 py-0.5 rounded-full ml-1">0</span>
-      </button>
-    
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', authUI);
-    
-    // Auth State
-    let isLogin = true;
-    let currentUser = null;
-    
-    // Elements
-    const modal = document.getElementById('auth-modal');
-    const closeBtn = document.getElementById('close-auth');
-    const form = document.getElementById('auth-form');
-    const title = document.getElementById('auth-title');
-    const toggleBtn = document.getElementById('auth-toggle-btn');
-    const toggleText = document.getElementById('auth-toggle-text');
-    const submitText = document.getElementById('auth-submit-text');
-    const errorDiv = document.getElementById('auth-error');
-    const userBtn = document.getElementById('user-btn');
-    const userBtnText = document.getElementById('user-btn-text');
-    const emailInput = document.getElementById('auth-email');
-    const passwordInput = document.getElementById('auth-password');
-    
-    // Functions
-    const toggleModal = () => {
-      if (currentUser) {
-        // Sign out if already logged in
-        supabase.auth.signOut().then(() => {
-          updateUI(null);
+          </div>`;
+        document.body.insertAdjacentHTML('beforeend', authUI);
+
+        const modal = document.getElementById('auth-modal');
+        const closeBtn = document.getElementById('close-auth');
+        const userBtn = document.getElementById('user-btn');
+        const adminLink = document.getElementById('admin-login-link');
+        const form = document.getElementById('auth-form');
+        const title = document.getElementById('auth-title');
+        const toggleBtn = document.getElementById('auth-toggle-btn');
+        const toggleText = document.getElementById('auth-toggle-text');
+        const submitText = document.getElementById('auth-submit-text');
+        const errorDiv = document.getElementById('auth-error');
+        let isLogin = true;
+
+        if (userBtn) userBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+        if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+        if (adminLink) adminLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          isLogin = true;
+          title.textContent = 'Admin Access';
+          modal.classList.remove('hidden');
         });
-      } else {
-        modal.classList.toggle('hidden');
-      }
-    };
-    
-    const updateUI = (user) => {
-      currentUser = user;
-      if (user) {
-        userBtnText.textContent = "Sign Out";
-        userBtn.classList.remove('gradient-card-red');
-        userBtn.classList.add('bg-black', 'border', 'border-white/20', 'text-white');
-      } else {
-        userBtnText.textContent = "Sign In";
-        userBtn.classList.add('gradient-card-red');
-        userBtn.classList.remove('bg-black', 'border', 'border-white/20', 'text-white');
-      }
-    };
-    
-    // Event Listeners
-    userBtn.addEventListener('click', toggleModal);
-    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
-    
-    // Toggle Sign In / Sign Up
-    toggleBtn.addEventListener('click', () => {
-      isLogin = !isLogin;
-      title.textContent = isLogin ? 'Sign In' : 'Sign Up';
-      submitText.textContent = isLogin ? 'Sign In' : 'Create Account';
-      toggleText.textContent = isLogin ? "Don't have an account?" : "Already have an account?";
-      toggleBtn.textContent = isLogin ? "Sign Up" : "Sign In";
-      errorDiv.classList.add('hidden');
-    });
-    
-    // Form Submit
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      errorDiv.classList.add('hidden');
-      submitText.textContent = 'Loading...';
-      
-      try {
-        const email = emailInput.value;
-        const password = passwordInput.value;
-        
-        let result;
-        if (isLogin) {
-          result = await supabase.auth.signInWithPassword({ email, password });
-        } else {
-          result = await supabase.auth.signUp({ email, password });
-        }
-        
-        if (result.error) throw result.error;
-        
-        if (!isLogin && result.data.user && result.data.user.identities && result.data.user.identities.length === 0) {
-           throw new Error("User already exists.");
-        }
-        
-        if (!isLogin) {
-          title.textContent = 'Check your email';
-          form.innerHTML = '<p class="text-white/80">We sent a confirmation link to your email.</p>';
-          return;
-        }
-        
-        updateUI(result.data.user);
-        modal.classList.add('hidden');
-        emailInput.value = '';
-        passwordInput.value = '';
-      } catch (error) {
-        errorDiv.textContent = error.message || 'An error occurred';
-        errorDiv.classList.remove('hidden');
-      } finally {
-        if(form.querySelector('#auth-submit-text')) {
-           submitText.textContent = isLogin ? 'Sign In' : 'Create Account';
-        }
-      }
-    });
-
-    // Check Initial Session
-    const { data: { session } } = await supabase.auth.getSession();
-    updateUI(session?.user || null);
-
-    // Listen for auth changes
-    supabase.auth.onAuthStateChange((_event, session) => {
-      updateUI(session?.user || null);
-    });
-
-    // Add Admin link to footer
-    const footer = document.querySelector('footer');
-    if (footer) {
-      const adminLinkContainer = document.createElement('div');
-      adminLinkContainer.className = "absolute bottom-4 right-4 z-50";
-      adminLinkContainer.innerHTML = \`<a href="#" id="admin-login-link" class="text-sm font-bold text-white/80 hover:text-[#b30000] transition-colors bg-black/50 p-2 rounded-lg border border-white/10">Admin Login</a>\`;
-      footer.appendChild(adminLinkContainer);
-      
-      document.getElementById('admin-login-link').addEventListener('click', (e) => {
-        e.preventDefault();
-        isLogin = true;
-        title.textContent = 'Admin Access';
-        submitText.textContent = 'Sign In';
-        toggleBtn.parentElement.classList.add('hidden');
-        modal.classList.remove('hidden');
+        toggleBtn.addEventListener('click', () => {
+          isLogin = !isLogin;
+          title.textContent = isLogin ? 'Sign In' : 'Create Account';
+          submitText.textContent = isLogin ? 'Sign In' : 'Create Account';
+          toggleText.textContent = isLogin ? "Don't have an account?" : 'Already have an account?';
+          toggleBtn.textContent = isLogin ? 'Sign Up' : 'Sign In';
+        });
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!sbClient) {
+            errorDiv.textContent = 'Configure Supabase credentials to enable account sign-in.';
+            errorDiv.classList.remove('hidden');
+            return;
+          }
+          errorDiv.classList.add('hidden');
+          const email = document.getElementById('auth-email').value;
+          const password = document.getElementById('auth-password').value;
+          const result = isLogin
+            ? await sbClient.auth.signInWithPassword({ email, password })
+            : await sbClient.auth.signUp({ email, password });
+          if (result.error) {
+            errorDiv.textContent = result.error.message;
+            errorDiv.classList.remove('hidden');
+          } else {
+            modal.classList.add('hidden');
+          }
+        });
       });
-    }
-  });
-</script>
+    </script>
 
     <script async src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js"></script>
-    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_API_KEY"></div>
-  </body></html>
+    <div hidden id="snipcart" data-api-key="ZTFjZTdkZjYtMDI4My00ODVjLThmMjEtOGZkMWIwNDRiZjZiNjM4NTM3MTIyOTgxNjcxMDgw"></div>
+</body>
+</html>

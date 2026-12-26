@@ -1,44 +1,180 @@
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+function CaretIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      className={`transition-transform duration-200 ${open ? 'rotate-90' : ''}`}
+      aria-hidden="true"
+    >
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  );
+}
+
+interface FooterGroup {
+  title: string;
+  links: { label: string; to: string; external?: boolean }[];
+}
+
+const FOOTER_GROUPS: FooterGroup[] = [
+  {
+    title: 'Learn',
+    links: [
+      { label: 'Manifesto', to: '/#manifesto' },
+      { label: '3D Gallery', to: '/#gallery' },
+      { label: 'Archive', to: '/blog' },
+    ],
+  },
+  {
+    title: 'Politrickkks',
+    links: [
+      { label: 'Shop All', to: '/#shop' },
+      { label: 'Tours & Events', to: '/events' },
+      { label: 'Harlem, NYC', to: '/events' },
+    ],
+  },
+  {
+    title: 'Policies',
+    links: [
+      { label: 'Shipping & Returns', to: '/shipping' },
+      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Ethos & Terms', to: '/terms' },
+    ],
+  },
+  {
+    title: 'Follow Us',
+    links: [
+      { label: 'Instagram', to: '#', external: true },
+      { label: 'Twitter', to: '#', external: true },
+      { label: 'LinkedIn', to: '#', external: true },
+    ],
+  },
+];
 
 export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [openSection, setOpenSection] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
   return (
-    <footer className="pt-40 pb-20 bg-[#050505] relative overflow-hidden border-t border-[#b30000]/10" data-sd-id="98">
-            <div className="container mx-auto px-10 relative z-10" data-sd-id="99">
-                <div className="flex flex-col lg:flex-row justify-between items-start gap-20" data-sd-id="100">
-                    <div className="max-w-2xl" data-sd-id="101">
-                        <h2 className="text-5xl md:text-7xl font-display text-white mb-10 leading-tight uppercase" data-sd-id="102">
-                            Join the <br /><span className="text-[#b30000]" data-sd-id="103">Resistance</span> Movement.
-                        </h2>
-                        <div className="flex flex-col sm:flex-row gap-6 items-stretch sm:items-center" data-sd-id="104">
-                            <input type="email" placeholder="Enter your transmission..." className="bg-[#111] border border-white/10 rounded-full px-8 py-5 text-white focus:outline-none focus:border-[#b30000] transition-colors w-full sm:w-80" data-sd-id="105" />
-                            <button className="px-10 py-5 bg-[#580000] text-white font-bold uppercase text-xs tracking-widest rounded-full hover:bg-[#b30000] hover:text-[#580000] transition-all" data-sd-id="106">
-                                Subscribe
-                            </button>
-                        </div>
-                        <p className="mt-6 text-white/30 text-[10px] uppercase tracking-widest" data-sd-id="107">Receive strategic updates and exclusive drop access.</p>
-                    </div>
-                    
-                    <div className="flex flex-col lg:items-end gap-16" data-sd-id="108">
-                        <div className="flex gap-10" data-sd-id="109">
-                            <a href="#" id="social-ig" className="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="110"><iconify-icon icon="mdi:instagram"></iconify-icon></a>
-                            <a href="#" id="social-tw" className="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="111"><iconify-icon icon="mdi:twitter"></iconify-icon></a>
-                            <a href="#" id="social-li" className="text-2xl text-white/40 hover:text-[#b30000] transition-colors" data-sd-id="112"><iconify-icon icon="mdi:linkedin"></iconify-icon></a>
-                        </div>
-                        <div className="text-right" data-sd-id="113">
-                            <p className="text-[10vw] font-display text-[#b30000]/5 leading-none select-none" data-sd-id="114">POLITRICKKKS</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div className="mt-40 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6" data-sd-id="115">
-                    <p className="text-[10px] uppercase tracking-widest text-white/20" data-sd-id="116">© 2024 Politrickkks Studio. All Power to the People.</p>
-                    <div className="flex gap-8 text-[10px] uppercase tracking-widest text-white/20" data-sd-id="117">
-                        <a href="shipping.html" id="legal-ship" className="hover:text-white transition-colors" data-sd-id="118">Shipping</a>
-                        <a href="privacy.html" id="legal-privacy" className="hover:text-white transition-colors" data-sd-id="119">Privacy</a>
-                        <a href="terms.html" id="legal-ethos" className="hover:text-white transition-colors" data-sd-id="120">Ethos</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
+    <footer className="site-footer bg-[#f2f2f2] text-[#333333] border-t border-[#e5e5e5] px-4 md:px-6 lg:px-8 pt-10 pb-8">
+      <div className="w-full">
+        {/* Desktop Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr,1fr,1fr,1fr,1fr] gap-8 lg:gap-10">
+          {/* Newsletter */}
+          <div className="pb-6 lg:pb-0 border-b border-[#d9d9d9] lg:border-b-0">
+            <h3 className="kith-micro text-[#111111] mb-4">Join Our List</h3>
+            {subscribed ? (
+              <p className="text-[11px] text-[#333333] py-2">
+                Thank you. You&apos;re on the list for strategic updates and drop access.
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex w-full max-w-md">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email Address"
+                  className="flex-1 bg-white border border-[#cccccc] border-r-0 px-3 py-2.5 text-[11px] text-[#333333] placeholder:text-[#888888] focus:outline-none focus:border-[#111111]"
+                />
+                <button
+                  type="submit"
+                  className="bg-[#222222] text-white text-[10px] font-semibold uppercase tracking-[0.14em] px-5 py-2.5 hover:bg-black transition-colors whitespace-nowrap"
+                >
+                  Submit
+                </button>
+              </form>
+            )}
+            <p className="mt-3 text-[10px] leading-relaxed text-[#666666]">
+              By signing up, you agree to receive drop alerts, editorial updates, and our{' '}
+              <Link to="/terms" className="underline underline-offset-2 hover:text-[#111111]">
+                terms
+              </Link>{' '}
+              and{' '}
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-[#111111]">
+                privacy policy
+              </Link>
+              .
+            </p>
+          </div>
+
+          {/* Link Columns (accordion on mobile, expanded grid on desktop) */}
+          {FOOTER_GROUPS.map((group) => {
+            const isOpen = openSection === group.title;
+            return (
+              <div
+                key={group.title}
+                className="border-b border-[#d9d9d9] lg:border-b-0 pb-3 lg:pb-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenSection(isOpen ? null : group.title)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between lg:hidden py-1"
+                >
+                  <span className="kith-micro text-[#111111]">{group.title}</span>
+                  <CaretIcon open={isOpen} />
+                </button>
+
+                <h3 className="hidden lg:block kith-micro text-[#111111] mb-4">{group.title}</h3>
+
+                <ul
+                  className={`flex-col gap-2.5 mt-3 lg:mt-0 ${
+                    isOpen ? 'flex' : 'hidden lg:flex'
+                  }`}
+                >
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      {link.to.startsWith('/#') || link.external ? (
+                        <a
+                          href={link.to}
+                          className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555] hover:text-[#111111] transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.to}
+                          className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555] hover:text-[#111111] transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Legal Utility Bar */}
+        <div className="mt-12 pt-6 border-t border-[#d9d9d9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[10px] uppercase tracking-[0.1em] text-[#666666]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span>Select Site: Politrickkks.com</span>
+            <span>Currency: US / $</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span>© 2026 Politrickkks Studio</span>
+            <span>All Power to the People</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
