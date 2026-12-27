@@ -39,13 +39,28 @@ export default function Home() {
 
   return (
     <div className="bg-white text-[#333333]">
-      {/* 1. Primary Full-Bleed Campaign Hero (Kith section-hero anatomy) */}
+      {/* 1. Primary Full-Bleed Split Campaign Hero (Video + Product Photo) */}
       <section className="relative w-full h-[84vh] min-h-[540px] max-h-[860px] bg-[#111111] overflow-hidden">
-        <img
-          src="/assets/Photoroom_20251227_215314.jpeg"
-          alt="Politrickkks By Any Means Necessary Campaign"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        <div className="absolute inset-0 grid grid-cols-1 lg:grid-cols-2">
+          <div className="relative w-full h-full overflow-hidden">
+            <video
+              src="/assets/hero-video.mp4"
+              poster="/assets/Photoroom_20251208_115327.jpeg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+          <div className="relative hidden lg:block w-full h-full overflow-hidden border-l border-white/15">
+            <img
+              src="/assets/Photoroom_20251208_114324.jpeg"
+              alt="The Ancestors Varsity Jacket"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
         <div className="kith-gradient-top absolute inset-0 pointer-events-none" />
         <div className="kith-gradient-bottom absolute inset-0 pointer-events-none" />
 

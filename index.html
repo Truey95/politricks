@@ -154,9 +154,16 @@
         </div>
     </header>
 
-    <!-- Primary Full-Bleed Campaign Hero -->
+    <!-- Primary Full-Bleed Split Campaign Hero (Video + Product Photo) -->
     <section class="relative w-full h-[84vh] min-h-[540px] max-h-[860px] bg-[#111111] overflow-hidden">
-        <img src="assets/Photoroom_20251227_215314.jpeg" alt="Politrickkks Campaign" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 grid grid-cols-1 lg:grid-cols-2">
+            <div class="relative w-full h-full overflow-hidden">
+                <video src="assets/hero-video.mp4" poster="assets/Photoroom_20251208_115327.jpeg" autoplay muted loop playsinline class="w-full h-full object-cover object-center"></video>
+            </div>
+            <div class="relative hidden lg:block w-full h-full overflow-hidden border-l border-white/15">
+                <img src="assets/Photoroom_20251208_114324.jpeg" alt="The Ancestors Varsity Jacket" class="w-full h-full object-cover object-center" />
+            </div>
+        </div>
         <div class="kith-gradient-top absolute inset-0 pointer-events-none"></div>
         <div class="kith-gradient-bottom absolute inset-0 pointer-events-none"></div>
 
