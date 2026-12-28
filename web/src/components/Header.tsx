@@ -120,6 +120,12 @@ export default function Header() {
               >
                 Archive
               </Link>
+              <Link
+                to="/podcast"
+                className="text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-60 transition-opacity"
+              >
+                Podcast
+              </Link>
             </nav>
           </div>
 
@@ -220,6 +226,12 @@ export default function Header() {
                 className="py-4 text-[12px] font-medium uppercase tracking-[0.2em]"
               >
                 Archive
+              </Link>
+              <Link
+                to="/podcast"
+                className="py-4 text-[12px] font-medium uppercase tracking-[0.2em]"
+              >
+                Podcast
               </Link>
               <Link
                 to="/shipping"

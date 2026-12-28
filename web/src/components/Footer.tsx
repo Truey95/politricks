@@ -30,6 +30,7 @@ const FOOTER_GROUPS: FooterGroup[] = [
       { label: 'Manifesto', to: '/#manifesto' },
       { label: '3D Gallery', to: '/#gallery' },
       { label: 'Archive', to: '/blog' },
+      { label: 'Podcast', to: '/podcast' },
     ],
   },
   {

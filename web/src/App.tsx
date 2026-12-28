@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import {
   BlogPage,
   EventsPage,
+  PodcastPage,
   PrivacyPage,
   ShippingPage,
   TermsPage,
@@ -39,6 +40,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/podcast" element={<PodcastPage />} />
             <Route path="/shipping" element={<ShippingPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />

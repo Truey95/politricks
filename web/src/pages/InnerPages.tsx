@@ -305,3 +305,179 @@ export function TermsPage() {
     </PageShell>
   );
 }
+
+export function PodcastPage() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [handle, setHandle] = useState('');
+  const [topic, setTopic] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Podcast Guest Submission — ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nSocial / Handle: ${handle}\nTopic / Pitch: ${topic}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:podcast@politrickkks.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
+
+  return (
+    <main className="bg-white text-[#333333] pt-14 min-h-[80vh]">
+      {/* Top Banner */}
+      <a
+        href="#podcast-form"
+        className="block w-full bg-[#111111] text-white py-3.5 px-4 text-center border-b border-[#222222] hover:bg-[#222222] transition-colors"
+      >
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em]">
+          Want to be on the podcast?{' '}
+          <span className="underline underline-offset-4">Click here to submit a form.</span>
+        </span>
+      </a>
+
+      <div className="max-w-5xl mx-auto py-14 md:py-20 px-4 md:px-6 lg:px-8">
+        <div className="border-b border-[#e5e5e5] pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span className="kith-micro text-[#666666] block mb-3">Media &amp; Conversations</span>
+            <h1 className="kith-heading text-[36px] md:text-[50px] text-[#111111]">Podcast</h1>
+            <p className="mt-3 text-[13px] md:text-[14px] font-light text-[#666666] max-w-2xl leading-relaxed">
+              Unfiltered conversations on culture, activism, streetwear, and community — watch full
+              episodes on YouTube.
+            </p>
+          </div>
+          <a
+            href="https://www.youtube.com/@Politrickkks"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-kith-outline-dark shrink-0 w-fit"
+          >
+            Watch on YouTube
+          </a>
+        </div>
+
+        {/* YouTube Channel Showcase */}
+        <section className="mb-16">
+          <div className="aspect-video w-full bg-[#111111] border border-[#e5e5e5] overflow-hidden">
+            <iframe
+              src="https://www.youtube.com/embed/PelSMftsKyM?rel=0&modestbranding=1"
+              title="Politrickkks Podcast"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full border-0"
+            />
+          </div>
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#666666]">
+            <span>Channel: youtube.com/@Politrickkks</span>
+            <a
+              href="https://www.youtube.com/@Politrickkks"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#111111] underline underline-offset-4 hover:opacity-60"
+            >
+              Subscribe on YouTube →
+            </a>
+          </div>
+        </section>
+
+        {/* Guest Submission Form */}
+        <section
+          id="podcast-form"
+          className="bg-[#f2f2f2] border border-[#e5e5e5] p-6 md:p-10 scroll-mt-20"
+        >
+          <span className="kith-micro text-[#666666] block mb-2">Guest Inquiry</span>
+          <h2 className="kith-heading text-[28px] md:text-[34px] text-[#111111] mb-2">
+            Be on the Podcast
+          </h2>
+          <p className="text-[12px] text-[#666666] mb-8">
+            Submit your details below to open a pre-filled email directly to our team.
+          </p>
+
+          {submitted && (
+            <div className="mb-6 bg-white border border-[#111111] p-4 text-[12px] text-[#111111]">
+              Your email client should open with your submission details. If it didn&apos;t, email{' '}
+              <a href="mailto:podcast@politrickkks.com" className="underline">
+                podcast@politrickkks.com
+              </a>
+              .
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+                Full Name
+              </label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+                Instagram / Social Handle
+              </label>
+              <input
+                type="text"
+                value={handle}
+                onChange={(e) => setHandle(e.target.value)}
+                placeholder="@handle"
+                className="bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+                Topic / Pitch
+              </label>
+              <input
+                type="text"
+                required
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                className="bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]"
+              />
+            </div>
+
+            <div className="md:col-span-2 flex flex-col gap-1.5">
+              <label className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+                Tell Us About Yourself
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="bg-white border border-[#cccccc] px-3 py-2.5 text-[13px] focus:outline-none focus:border-[#111111]"
+              />
+            </div>
+
+            <div className="md:col-span-2 pt-2">
+              <button type="submit" className="btn-kith-solid-dark">
+                Submit via Email
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  );
+}
