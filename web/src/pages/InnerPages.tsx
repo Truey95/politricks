@@ -306,7 +306,32 @@ export function TermsPage() {
   );
 }
 
+const PODCAST_VIDEOS = [
+  { id: 'PelSMftsKyM', label: 'Episode 01' },
+  { id: 'J8gViwtyIVM', label: 'Episode 02' },
+  { id: 'UWGG8fpd2Tk', label: 'Episode 03' },
+  { id: 'lZxLy9CPJXs', label: 'Episode 04' },
+  { id: 'QQFW3xW5tBk', label: 'Episode 05' },
+  { id: 'lMcSD1wtcOY', label: 'Episode 06' },
+  { id: 'xunF20B0nCE', label: 'Episode 07' },
+  { id: 'KpOGvriYL_Y', label: 'Episode 08' },
+  { id: 'C5TGJxmS6wQ', label: 'Episode 09' },
+  { id: 'kE61sTI_KzU', label: 'Episode 10' },
+  { id: '8Jk5EEAj3Ig', label: 'Episode 11' },
+  { id: '0R0vfVmGqGU', label: 'Episode 12' },
+  { id: '4pLGopSPQuY', label: 'Episode 13' },
+  { id: 'kIt2d_1VGeU', label: 'Episode 14' },
+  { id: 'alt5wY3fTK8', label: 'Episode 15' },
+  { id: 'S5lpk6JFFXM', label: 'Episode 16' },
+  { id: 'n-oQqL0YE7o', label: 'Episode 17' },
+  { id: 'omMZnIJVxWM', label: 'Episode 18' },
+  { id: 'c6JEH77aZP8', label: 'Episode 19' },
+  { id: 'hoCmzcDa6Oc', label: 'Episode 20' },
+  { id: '0u1hJJJ_dhg', label: 'Episode 21' },
+];
+
 export function PodcastPage() {
+  const [activeVideoId, setActiveVideoId] = useState(PODCAST_VIDEOS[0].id);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [handle, setHandle] = useState('');
@@ -324,6 +349,11 @@ export function PodcastPage() {
     setSubmitted(true);
   };
 
+  const selectVideo = (id: string) => {
+    setActiveVideoId(id);
+    document.getElementById('podcast-player')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   return (
     <main className="bg-white text-[#333333] pt-14 min-h-[80vh]">
       {/* Top Banner */}
@@ -337,14 +367,14 @@ export function PodcastPage() {
         </span>
       </a>
 
-      <div className="max-w-5xl mx-auto py-14 md:py-20 px-4 md:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto py-14 md:py-20 px-4 md:px-6 lg:px-8">
         <div className="border-b border-[#e5e5e5] pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="kith-micro text-[#666666] block mb-3">Media &amp; Conversations</span>
             <h1 className="kith-heading text-[36px] md:text-[50px] text-[#111111]">Podcast</h1>
             <p className="mt-3 text-[13px] md:text-[14px] font-light text-[#666666] max-w-2xl leading-relaxed">
-              Unfiltered conversations on culture, activism, streetwear, and community — watch full
-              episodes on YouTube.
+              Unfiltered conversations on culture, activism, streetwear, and community — watch all{' '}
+              {PODCAST_VIDEOS.length} episodes below or on YouTube.
             </p>
           </div>
           <a
@@ -357,11 +387,12 @@ export function PodcastPage() {
           </a>
         </div>
 
-        {/* YouTube Channel Showcase */}
-        <section className="mb-16">
+        {/* Featured YouTube Player */}
+        <section id="podcast-player" className="mb-14">
           <div className="aspect-video w-full bg-[#111111] border border-[#e5e5e5] overflow-hidden">
             <iframe
-              src="https://www.youtube.com/embed/PelSMftsKyM?rel=0&modestbranding=1"
+              key={activeVideoId}
+              src={`https://www.youtube.com/embed/${activeVideoId}?rel=0&modestbranding=1`}
               title="Politrickkks Podcast"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -378,6 +409,54 @@ export function PodcastPage() {
             >
               Subscribe on YouTube →
             </a>
+          </div>
+        </section>
+
+        {/* All 21 Channel Videos Grid */}
+        <section className="mb-16">
+          <div className="flex items-end justify-between pb-4 mb-6 border-b border-[#e5e5e5]">
+            <h2 className="kith-heading text-[26px] md:text-[32px] text-[#111111]">All Episodes</h2>
+            <span className="kith-micro text-[#666666]">{PODCAST_VIDEOS.length} Videos</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {PODCAST_VIDEOS.map((video) => {
+              const isActive = activeVideoId === video.id;
+              return (
+                <button
+                  key={video.id}
+                  type="button"
+                  onClick={() => selectVideo(video.id)}
+                  className="group text-left flex flex-col"
+                >
+                  <div
+                    className={`relative aspect-video w-full bg-[#111111] overflow-hidden border transition-colors ${
+                      isActive ? 'border-[#111111]' : 'border-[#e5e5e5]'
+                    }`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                      alt={video.label}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                      <span className="w-11 h-11 bg-white/95 text-[#111111] flex items-center justify-center border border-[#e5e5e5] group-hover:bg-[#111111] group-hover:text-white transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <polygon points="6,4 20,12 6,20" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div className="pt-2.5 flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
+                    <span className={isActive ? 'font-semibold text-[#111111]' : 'text-[#333333]'}>
+                      {video.label}
+                    </span>
+                    <span className="text-[#666666]">{isActive ? 'Playing' : 'Watch'}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
