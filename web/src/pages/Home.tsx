@@ -44,7 +44,7 @@ export default function Home() {
         <div className="absolute inset-0 grid grid-cols-1 lg:grid-cols-2">
           <div className="relative w-full h-full overflow-hidden bg-black">
             <iframe
-              src="https://www.youtube.com/embed/PelSMftsKyM?autoplay=1&mute=1&loop=1&playlist=PelSMftsKyM&controls=0&rel=0&modestbranding=1&playsinline=1"
+              src="https://www.youtube.com/embed/nL_dE7IP37s?autoplay=1&mute=1&loop=1&playlist=nL_dE7IP37s&start=20&controls=0&rel=0&modestbranding=1&playsinline=1"
               title="Politrickkks Landing Video"
               allow="autoplay; encrypted-media; picture-in-picture"
               className="w-full h-full scale-[1.25] pointer-events-none border-0"
