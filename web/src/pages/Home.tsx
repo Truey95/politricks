@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ProductCarousel, { ProductCard } from '../components/ProductCarousel';
+import HeroClipPlayer from '../components/HeroClipPlayer';
 import SizeGuideModal from '../components/SizeGuideModal';
 import { EDITORIAL_GRID, PRODUCTS, type ProductCategory } from '../data/products';
 
@@ -42,14 +43,7 @@ export default function Home() {
       {/* 1. Primary Full-Bleed Split Campaign Hero (Video + Product Photo) */}
       <section className="relative w-full h-[84vh] min-h-[540px] max-h-[860px] bg-[#111111] overflow-hidden">
         <div className="absolute inset-0 grid grid-cols-1 lg:grid-cols-2">
-          <div className="relative w-full h-full overflow-hidden bg-black">
-            <iframe
-              src="https://www.youtube.com/embed/nL_dE7IP37s?autoplay=1&mute=1&loop=1&playlist=nL_dE7IP37s&start=20&controls=0&rel=0&modestbranding=1&playsinline=1"
-              title="Politrickkks Landing Video"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              className="w-full h-full scale-[1.25] pointer-events-none border-0"
-            />
-          </div>
+          <HeroClipPlayer />
           <div className="relative hidden lg:block w-full h-full overflow-hidden border-l border-white/15">
             <img
               src="/assets/Photoroom_20251208_114324.jpeg"
