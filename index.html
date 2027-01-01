@@ -251,16 +251,28 @@
 
     <!-- Full Shop Grid (All 10 Snipcart Items) -->
     <section id="shop" class="bg-white py-14 md:py-20 px-4 md:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#e5e5e5]">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#e5e5e5]">
             <div>
                 <span class="kith-micro text-[#666666] block mb-2">Collection</span>
                 <h2 class="kith-heading text-[30px] md:text-[38px] text-[#111111]">Core Collectives</h2>
             </div>
-            <span class="text-[11px] uppercase tracking-[0.14em] text-[#666666]">14 Pieces</span>
+            <span id="shop-count" class="text-[11px] uppercase tracking-[0.14em] text-[#666666]">21 Pieces</span>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-8 md:gap-x-4 md:gap-y-10">
-            <article class="group flex flex-col">
+        <!-- Collection Category Filters -->
+        <div id="collection-filters" class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Clothing Collections">
+            <button type="button" data-filter="all" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#111111] bg-[#111111] text-white transition-colors">All</button>
+            <button type="button" data-filter="black-folk-cant-swim" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">Black Folk Can't Swim</button>
+            <button type="button" data-filter="the-ancestors" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">The Ancestors</button>
+            <button type="button" data-filter="unbothered" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">Unbothered</button>
+            <button type="button" data-filter="by-any-means-necessary" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">By Any Means Necessary</button>
+            <button type="button" data-filter="as-usual" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">As Usual</button>
+            <button type="button" data-filter="whites-only" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">Whites Only</button>
+            <button type="button" data-filter="free-huey" class="collection-tab px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-[#e5e5e5] bg-white text-[#666666] hover:border-[#111111] hover:text-[#111111] transition-colors">Free Huey</button>
+        </div>
+
+        <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-8 md:gap-x-4 md:gap-y-10">
+            <article class="group flex flex-col" data-collection="the-ancestors">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <span class="absolute top-3 left-3 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
                     <img src="assets/Photoroom_20251208_114324.jpeg" alt="The Ancestors Varsity Jacket — Forest" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
@@ -270,7 +282,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="ancestors-varsity-forest" data-item-price="350.00" data-item-name="The Ancestors Varsity Jacket — Forest" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="the-ancestors">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20251208_115327.jpeg" alt="The Ancestors Varsity Jacket — Noir" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -279,7 +291,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="ancestors-varsity-black" data-item-price="350.00" data-item-name="The Ancestors Varsity Jacket — Noir" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="unbothered">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/IMG_8032.jpeg" alt="&quot;Unbothered&quot; Fleece Set — Olive" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -288,7 +300,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="unbothered-fleece-olive" data-item-price="180.00" data-item-name="&quot;Unbothered&quot; Fleece Set — Olive" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20260111_155709.jpeg" alt="Politrickkks Swim Shorts — Crimson" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -297,7 +309,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-red" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Crimson" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20260112_172848.jpeg" alt="Politrickkks Swim Shorts — Cobalt" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -306,7 +318,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-cobalt" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Cobalt" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20260111_191528.jpeg" alt="Politrickkks Swim Shorts — Volt" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -315,7 +327,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-volt" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Volt" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20260112_163817.jpeg" alt="Politrickkks Swim Shorts — Gold" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -324,7 +336,62 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-gold" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Gold" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/swim-shorts-black-1.jpg" alt="Politrickkks Swim Shorts — Black" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/swim-shorts-black-2.jpg" alt="Politrickkks Swim Shorts — Black (Alternate View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Swim Shorts — Black</span><span class="text-[#666666]">$85.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-black" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Black" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/swim-shorts-yellow-1.jpg" alt="Politrickkks Swim Shorts — Yellow" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/swim-shorts-yellow-2.jpg" alt="Politrickkks Swim Shorts — Yellow (Alternate View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Swim Shorts — Yellow</span><span class="text-[#666666]">$85.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-yellow" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Yellow" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/swim-shorts-red-1.jpg" alt="Politrickkks Swim Shorts — Red" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/swim-shorts-red-2.jpg" alt="Politrickkks Swim Shorts — Red (Alternate View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Swim Shorts — Red</span><span class="text-[#666666]">$85.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-red-v2" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Red" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/swim-shorts-blue-1.jpg" alt="Politrickkks Swim Shorts — Blue" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/swim-shorts-blue-2.jpg" alt="Politrickkks Swim Shorts — Blue (Alternate View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Swim Shorts — Blue</span><span class="text-[#666666]">$85.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-blue" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Blue" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="black-folk-cant-swim">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/swim-shorts-green-1.jpg" alt="Politrickkks Swim Shorts — Green" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/swim-shorts-green-2.jpg" alt="Politrickkks Swim Shorts — Green (Alternate View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Politrickkks Swim Shorts — Green</span><span class="text-[#666666]">$85.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="swim-shorts-green" data-item-price="85.00" data-item-name="Politrickkks Swim Shorts — Green" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="by-any-means-necessary">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20251227_215314.jpeg" alt="By Any Means Trucker Hat — Forest" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -333,7 +400,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="trucker-hat-forest" data-item-price="55.00" data-item-name="By Any Means Trucker Hat — Forest" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="as-usual">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] p-5 flex items-center justify-center overflow-hidden">
                     <img src="assets/PhotoRoom_20220210_123132.jpeg" alt="As Usual Trucker Hat — Gold" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -342,7 +409,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="trucker-hat-gold" data-item-price="50.00" data-item-name="As Usual Trucker Hat — Gold" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="as-usual">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] p-5 flex items-center justify-center overflow-hidden">
                     <img src="assets/PhotoRoom_20220211_081640.jpeg" alt="As Usual Trucker Hat — Royal" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -351,7 +418,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="trucker-hat-royal" data-item-price="50.00" data-item-name="As Usual Trucker Hat — Royal" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="as-usual">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] p-5 flex items-center justify-center overflow-hidden">
                     <img src="assets/PhotoRoom_20220211_081841.jpeg" alt="As Usual Trucker Hat — Teal" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -360,7 +427,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="trucker-hat-teal" data-item-price="50.00" data-item-name="As Usual Trucker Hat — Teal" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="as-usual">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] p-5 flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20251227_214600.jpeg" alt="As Usual Trucker Hat — Crimson" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -369,7 +436,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="trucker-hat-red" data-item-price="50.00" data-item-name="As Usual Trucker Hat — Crimson" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="by-any-means-necessary">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20251226_203821.jpeg" alt="By Any Means Archival Sock — Photo" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -378,7 +445,7 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="archival-sock-black" data-item-price="28.00" data-item-name="By Any Means Archival Sock — Photo" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
-            <article class="group flex flex-col">
+            <article class="group flex flex-col" data-collection="by-any-means-necessary">
                 <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
                     <img src="assets/Photoroom_20251226_204328.jpeg" alt="By Any Means Archival Sock — Script" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 </div>
@@ -387,6 +454,32 @@
                     <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="archival-sock-script" data-item-price="28.00" data-item-name="By Any Means Archival Sock — Script" data-item-url="/">Add to Bag</button>
                 </div>
             </article>
+            <article class="group flex flex-col" data-collection="by-any-means-necessary">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/by-any-means-socks-1.jpg" alt="By Any Means Necessary — Socks" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/by-any-means-socks-2.jpg" alt="By Any Means Necessary — Socks (Court View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>By Any Means Necessary — Socks</span><span class="text-[#666666]">$28.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="by-any-means-socks" data-item-price="28.00" data-item-name="By Any Means Necessary — Socks" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+            <article class="group flex flex-col" data-collection="free-huey">
+                <div class="relative aspect-[4/5] bg-[#f2f2f2] flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-3 left-3 z-10 text-[9px] font-semibold uppercase tracking-[0.16em] bg-white px-2 py-1 border border-[#e5e5e5]">New</span>
+                    <img src="assets/free-huey-tracksuit-1.jpg" alt="Free Huey Tracksuit — Black" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <img src="assets/free-huey-tracksuit-2.jpg" alt="Free Huey Tracksuit — Black (Back View)" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500" />
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                    <div class="flex justify-between gap-2 text-[12px]"><span>Free Huey Tracksuit — Black</span><span class="text-[#666666]">$220.00</span></div>
+                    <button class="snipcart-add-item text-left text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666] hover:text-[#111111] underline underline-offset-4 w-fit" data-item-id="free-huey-tracksuit-black" data-item-price="220.00" data-item-name="Free Huey Tracksuit — Black" data-item-url="/">Add to Bag</button>
+                </div>
+            </article>
+        </div>
+        <div id="shop-empty" class="hidden py-16 text-center border border-[#e5e5e5] bg-[#fafafa]">
+            <p class="kith-micro text-[#666666] mb-2">Collection</p>
+            <p class="text-[14px] text-[#111111] tracking-[0.04em]">New pieces dropping soon.</p>
         </div>
     </section>
 
@@ -634,6 +727,43 @@
           } else {
             modal.classList.add('hidden');
           }
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('#collection-filters .collection-tab');
+        const items = document.querySelectorAll('#shop-grid article[data-collection]');
+        const countEl = document.getElementById('shop-count');
+        const emptyEl = document.getElementById('shop-empty');
+
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const filter = tab.getAttribute('data-filter');
+
+            tabs.forEach((t) => {
+              t.classList.remove('border-[#111111]', 'bg-[#111111]', 'text-white');
+              t.classList.add('border-[#e5e5e5]', 'bg-white', 'text-[#666666]');
+            });
+            tab.classList.remove('border-[#e5e5e5]', 'bg-white', 'text-[#666666]');
+            tab.classList.add('border-[#111111]', 'bg-[#111111]', 'text-white');
+
+            let visibleCount = 0;
+            items.forEach((item) => {
+              const col = item.getAttribute('data-collection');
+              const show = filter === 'all' || col === filter;
+              item.classList.toggle('hidden', !show);
+              if (show) visibleCount += 1;
+            });
+
+            if (countEl) {
+              countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'Piece' : 'Pieces'}`;
+            }
+            if (emptyEl) {
+              emptyEl.classList.toggle('hidden', visibleCount > 0);
+            }
+          });
         });
       });
     </script>
